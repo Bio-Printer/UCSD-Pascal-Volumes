@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smith's Coupon Clipper</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Smith's Coupon Clipper</h1>
+      <div id="version" class="ver">v?</div>
+    </div>
+  </header>
+
+  <section>
+    <button id="run" class="primary">Clip all grocery coupons</button>
+    <button id="scan">Scan only &amp; review duplicates</button>
+    <p class="hint">Opens the Smith's Digital Coupons page in your signed-in browser. Items with more than one coupon are flagged on the page for you to pick.</p>
+  </section>
+
+  <section>
+    <h2>Last run</h2>
+    <div id="progress" class="muted">—</div>
+    <ul id="summary"></ul>
+    <div id="dups"></div>
+  </section>
+
+  <section>
+    <h2>Updates</h2>
+    <div id="updStatus" class="muted">Not checked yet.</div>
+    <div class="row">
+      <button id="check">Check for update</button>
+      <button id="update" class="primary" hidden>Update now</button>
+    </div>
+  </section>
+
+  <footer><a href="#" id="options">Settings</a></footer>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

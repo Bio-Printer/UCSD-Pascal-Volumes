@@ -1,0 +1,46 @@
+<!--
+  Visual Studio 2026 project for Smith's Coupon Clipper.
+  Open SmithsCouponClipper.slnx (or .sln) and press Build (Ctrl+Shift+B).
+  Nothing is compiled: the build stages the files and produces
+    ..\dist\Smiths_Coupon_Clipper.zip   (entries under Tmp/Smiths_Coupon_Clipper/)
+    ..\dist\version.json
+  exactly like build\build.ps1 and build\build.mjs.
+  The NoTargets SDK is restored from NuGet automatically on first build.
+-->
+<Project Sdk="Microsoft.Build.NoTargets/3.7.56">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ProjectRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))</ProjectRoot>
+    <DistDir>$(ProjectRoot)\dist</DistDir>
+    <ZipName>Smiths_Coupon_Clipper.zip</ZipName>
+    <StageRoot>$(MSBuildProjectDirectory)\obj\stage</StageRoot>
+    <StageDir>$(StageRoot)\Tmp\Smiths_Coupon_Clipper</StageDir>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <!-- Shown in Solution Explorer so you can edit the extension from VS. -->
+  <ItemGroup>
+    <PackageFiles Include="$(ProjectRoot)\**\*"
+                  Exclude="$(ProjectRoot)\dist\**;$(ProjectRoot)\vs\bin\**;$(ProjectRoot)\vs\obj\**;$(ProjectRoot)\vs\.vs\**;$(ProjectRoot)\.vs\**;$(ProjectRoot)\**\*.user;$(ProjectRoot)\**\*.log;$(ProjectRoot)\**\*.pem" />
+    <None Include="@(PackageFiles)" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="PackageExtension" AfterTargets="Build">
+    <PropertyGroup>
+      <ManifestText>$([System.IO.File]::ReadAllText('$(ProjectRoot)\extension\manifest.json'))</ManifestText>
+      <VersionLine>$([System.Text.RegularExpressions.Regex]::Match($(ManifestText), '"version"\s*:\s*"[0-9.]+"'))</VersionLine>
+      <ExtVersion>$([System.Text.RegularExpressions.Regex]::Replace($(VersionLine), '[^0-9.]', ''))</ExtVersion>
+      <BuiltAt>$([System.DateTime]::UtcNow.ToString('o'))</BuiltAt>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(StageRoot)" />
+    <Copy SourceFiles="@(PackageFiles)" DestinationFiles="@(PackageFiles->'$(StageDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <MakeDir Directories="$(DistDir)" />
+    <ZipDirectory SourceDirectory="$(StageRoot)" DestinationFile="$(DistDir)\$(ZipName)" Overwrite="true" />
+    <WriteLinesToFile File="$(DistDir)\version.json" Overwrite="true"
+                      Lines="{;  &quot;version&quot;: &quot;$(ExtVersion)&quot;,;  &quot;zip&quot;: &quot;$(ZipName)&quot;,;  &quot;built&quot;: &quot;$(BuiltAt)&quot;,;  &quot;notes&quot;: &quot;Smith's Coupon Clipper $(ExtVersion)&quot;;}" />
+    <Message Importance="high" Text="Smith's Coupon Clipper v$(ExtVersion) packaged to $(DistDir)\$(ZipName)" />
+  </Target>
+
+</Project>

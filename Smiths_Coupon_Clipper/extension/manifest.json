@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Smith's Coupon Clipper",
+  "short_name": "Coupon Clipper",
+  "version": "1.0.0",
+  "description": "Clips every grocery digital coupon on smithsfoodanddrug.com and flags items that have more than one coupon so you can pick which one is active.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1yfBCMuafq+trQ40YPcpffM8kkCFrafE7y/o9WjfaSEUaXy8gGVk9xT9HnRDNp5z7gyzOrFefgryz4e1DILpZzddOyxQJmWrOH9aWxC8YqKn0olo9Ogb2equxfCjk7PZ9ocyF+MXtqLm6NRV5mloEz+z6w28+DcLr0vBWWCaAnGmzk9gwSvm1VA80Msbl0hTPJM4S/CIqCLnaH3A4Y9UDECs/oYazerUkd/im4HtwK7myjfp3tW5JT9Nl5FZhsa/OVFxm4m3X8og+nz32jQiZB22tuEJt4f7XxIQ1gOVndQ1KoEqyGRgekxBKOscZBaU78Aj0F83XzWMdxNl290HQIDAQAB",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Smith's Coupon Clipper",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "permissions": ["storage", "tabs", "scripting", "nativeMessaging", "downloads"],
+  "host_permissions": [
+    "https://www.smithsfoodanddrug.com/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.smithsfoodanddrug.com/*"],
+      "js": ["common.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

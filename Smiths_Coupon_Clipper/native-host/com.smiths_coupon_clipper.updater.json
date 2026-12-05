@@ -1,0 +1,9 @@
+{
+  "name": "com.smiths_coupon_clipper.updater",
+  "description": "Smith's Coupon Clipper self-updater",
+  "path": "C:\\Tmp\\Smiths_Coupon_Clipper\\native-host\\updater.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://bnjpdnpiaiiihajkfjdiobomhiciagcb/"
+  ]
+}
