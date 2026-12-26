@@ -1,0 +1,1015 @@
+This is MAN.TEXT, the manual pages that MAN shows (MAN NAME, MAN alone lists them, MAN -k WORD).
+It sits on TOOLS: next to MAN.CODE and is the only file MAN reads.
+
+HOW TO ADD OR CHANGE A PAGE (nothing else needs to change; mkvolume.py refuses to build TOOLS:
+when a program on it has no page):
+  - a page starts with a line  %% NAME [ALIAS ...]  at the left margin (the names MAN NAME finds)
+    and goes on until the next such line; the lines before the first %% (these) are not shown;
+  - the first line after the heading NAME is the one-line purpose: "    NAME - what it does";
+    MAN alone and MAN -k print it
+  - then SYNOPSIS, DESCRIPTION, OPTIONS, KEYS, EXAMPLES, SEE ALSO ... as they fit, indented 4
+  - keep a line under 78 characters, plain letters and blanks only (a tab is a blank here)
+  - a line that must begin with %% can be indented: only column 1 counts
+Edit ports/man/MAN.TEXT in UCSD-C, run tools/mkvolume.py, and the new text is on TOOLS:MAN.TEXT.
+
+%% MAN
+NAME
+    MAN - the manual pages of the programs on TOOLS:
+SYNOPSIS
+    MAN [-l] [-k WORD] [NAME ...]
+DESCRIPTION
+    Shows the page of each program NAME (case does not matter): what it is for
+    and every option and key it takes.  The text is the file MAN.TEXT next to
+    MAN.CODE, on the volume MAN was run from.  On the screen a long page stops
+    at --More--: SPACE shows the next screen, RETURN one more line, q quits.
+    When the output is redirected or piped it is just the text.
+OPTIONS
+    (none)   the programs there are pages for, one line each
+    -l       the same
+    -k WORD  the programs whose page has WORD in it (case ignored), one line each
+EXAMPLES
+    MAN GREP          the page of GREP
+    MAN CAT HEXDUMP   two pages
+    MAN -k hex        which programs have to do with hex
+    MAN VI | LESS     a page in LESS, to go back and forth
+    MAN SHELL >SHELL.TEXT    a page into a file
+
+%% VI
+NAME
+    VI - the screen editor (BusyBox "tiny vi" for UCSD-C)
+SYNOPSIS
+    VI [FILE ...]
+DESCRIPTION
+    A vi: moving, inserting, deleting, searching and substituting on a screen.
+    FILE is a text file as typed (.C, .H, .BAS and .TEXT files are text
+    files).  In another file (a compiler's .LIST, BC's NAME.LST) a CR ends a
+    line, and it is written back with CRs; one with a NUL in it before the
+    NULs that fill out its last block (a code file) is not loaded.  A file
+    larger than memory is edited through a window (the rest
+    is kept in a temporary file VI.SWAP on the prefix volume, the file's size
+    and 32 KB, so a save on that volume finds room; the prefix volume even
+    after a CD into a sub-volume: a file there is found once, when vi starts,
+    and read and saved by where it is, with a window 1 KB smaller -- in Z80
+    mode about 2.4 KB): moving, searching, G and
+    :N move the window; a command that needs more lines than the window holds
+    (500dd on a big file) is refused.  Files up to about 185 KB.  Needs
+    emulator 2.04.
+MOVING
+    h j k l, the arrow keys   left, down, up, right
+    0  ^  $                   start of the line, first character, end
+    w b e   W B E             by word, by blank-delimited word
+    f t F T x  ;  ,          find / up to the character x, repeat, repeat backwards
+    G  gg  NG  N|  H M L     last line, first line, line N, column N, top/middle/bottom of the screen
+    %                         the matching ( ) [ ] { }
+    ^F ^B  ^D ^U  ^E ^Y       a screen, half a screen, a line (also Page Up/Down, the mouse wheel)
+    z RETURN  z.  z-          the line at the top, middle, bottom of the screen
+    /pat  ?pat  n  N          search forward, back, repeat, repeat backwards
+    ma  'a                    mark a place, go to it
+    Home End Insert Delete    start of line, end of line, i, x (emulator 2.00 or later)
+CHANGING
+    i a I A o O               insert (before, after, at the line's start, end, a new line below, above)
+    x X  r  R  s  ~           delete a character, replace one, replace many, substitute, change case
+    dd D  dw  d$  d motion    delete: line, to the end of the line, word, ... (a count first: 3dd)
+    dG  dgg  NdG              delete to the last line, the first line, line N (also c y > <)
+    cc C  cw  c motion        change; yy Y  y motion  copy (yank); p P  put after, before
+    J  .  U                   join lines, repeat the last change, undo the changes to a line
+    u                         undo the last change (a command with what its insert typed); u again
+                              redoes it.  A change larger than the memory left has no undo
+    > <  >> <<                shift lines right, left
+    ESC                       ends insert mode; ^V quotes the next character
+COLON COMMANDS (: then the command; ranges 1,5  .,$  %  'a,'b  /pat/)
+    :w  :w NAME  :wq  :x  ZZ  write, write to NAME, write and quit
+    :q  :q!                   quit, quit without writing
+    :r NAME                   read a file in below the cursor line
+    :N  :$                    go to line N, the last line
+    :d  :y  :p                delete, yank, put lines of the range
+    :s/old/new/  :s/old/new/g  substitute (in the range; g: every one in a line)
+    :set ai  noai             autoindent;  :set ic  noic  ignorecase;  :set sm  nosm  showmatch
+    :set ts=N                 the tab stop;  :set fl  noflash;  :set  shows them
+    :version                  the version
+WHERE IT WAS LEFT
+    On leaving a text file (.TEXT, .C, .H) that was saved or not changed, vi keeps the
+    cursor's line and column, in binary, in 6 bytes of the file's 1 KB header page (the
+    part the Pascal Editor never uses).  The next VI of the file starts there, with that
+    line in the middle of the screen when memory allows it; a file that has become
+    shorter opens at its last line.
+EXAMPLES
+    VI A.C            edit A.C
+    VI A.C B.C        edit A.C, then B.C (:n)
+SEE ALSO
+    LESS, MORE (to read a file), GREP (to find a line)
+
+%% GREP
+NAME
+    GREP - the lines of text files that match a pattern
+SYNOPSIS
+    GREP [-i] [-n] PATTERN [[VOL: | #n: | PATH]FILE ...]
+DESCRIPTION
+    Prints each line of the text files that matches PATTERN as
+    VOL:NAME:LINE: text (VOL:/A/NAME:LINE: in a sub-volume).  A FILE has
+    wildcards (* or = any characters, ? any one) and is looked for on every
+    disk on line unless a volume is named (VOL: or #n:) or a sub-volume
+    (A/*.C, #5:/A/B/*.H; after a CD into a sub-volume FILE is there).  Only
+    text files are searched.  With no FILE it reads the
+    standard input and prints the matching lines as they are (DIR | GREP .C).
+    At the end: N lines in M of K files.  Exit status 0 if a line was found.
+OPTIONS
+    -i       case counts (the other way round from Unix: case is ignored
+             unless -i is given)
+    -n       the lines that do NOT match the pattern (-in: both)
+PATTERN
+    c         the character c               .       any one character
+    *         any characters (none or more, as in file names)
+    [abc]     one of them   [a-z] a range   [^abc]  any other character
+    x+        x one or more times           x?      x once or not at all
+    ^  $      the line's start, end         \c      c itself (\. \* \[ \> ...)
+    \s        a blank or a tab (the shell splits its words at blanks)
+EXAMPLES
+    GREP printf *.C            every .C file on every disk
+    GREP -i ^int #9:*.H        lines starting with int, case counts
+    GREP -n ^\s*$ A.TEXT       the lines that are not blank
+    GREP vi*pageup TOOLS:/SRC/VI/=.C
+                               a pattern with * in it
+    GREP p-\>q A.C             the shell would take a bare > for a redirection
+    DIR #5:= | GREP .TEXT      lines of another program's output
+SEE ALSO
+    CAT, LESS, SHELL (redirection, \> \< \|)
+
+%% CAT
+NAME
+    CAT - the files one after the other on the standard output
+SYNOPSIS
+    CAT [-AbeEnstTuv] [FILE ...]
+DESCRIPTION
+    Puts each FILE on the standard output.  No FILE, or a FILE that is -, is
+    the standard input.  .TEXT, .C, .H and .BAS files are text; any other file
+    is read as the bytes it holds, in whole 512-byte blocks.  Line numbers
+    (-n, -b) go on from one file to the next.  Several options may be joined
+    (-bn).  -- ends the options.  The long options of cat(1) (--show-all, ...)
+    are not here.
+OPTIONS
+    -A   show all: the same as -vET
+    -b   number the non-empty output lines (beats -n)
+    -e   the same as -vE
+    -E   a $ at the end of each line
+    -n   number all the output lines (6 wide, then a tab)
+    -s   squeeze: several empty lines in a row become one
+    -t   the same as -vT
+    -T   show the tabs as ^I
+    -u   ignored
+    -v   show the control characters as ^X (DEL as ^?) and the bytes of 128
+         and up as M-x (M-^X, M-^?), all but the newline and the tab
+EXAMPLES
+    CAT -n A.C                 a file with line numbers
+    CAT A.C B.C >ALL.TEXT      two files into one
+    CAT -A B.DAT               every byte of a data file, visibly
+    CAT -s NOTES.TEXT | LESS   squeezed, in LESS
+SEE ALSO
+    LESS, MORE, HEXDUMP
+
+%% HEXDUMP
+NAME
+    HEXDUMP - a hex dump of files, or Intel Hex
+SYNOPSIS
+    HEXDUMP [-i] [FILE ...]
+DESCRIPTION
+    Dumps the bytes of the files, one after the other as one stream (the
+    offsets go on); no FILE or - is the standard input.  A line is the offset
+    in hex, 16 bytes in hex with a blank between them (two more blanks after
+    the 8th), then the same bytes as characters (a . for the unprintable ones):
+        00000000  48 65 6C 6C 6F 20 77 6F   72 6C 64 0A 00 01 02 03  Hello world.....
+    .TEXT, .C, .H and .BAS files are text (a line ends in 0A here); any
+    other file is read as the bytes it holds, in whole 512-byte blocks.
+OPTIONS
+    -i   Intel Hex instead:  :LLAAAATTDD...CC  16 data bytes a line (LL their
+         number, AAAA the address in the 64 KB segment, TT 00 data, 04 extended
+         linear address (at every 64 KB), 01 end; CC the checksum), and the end
+         record :00000001FF
+EXAMPLES
+    HEXDUMP A.CODE | LESS      look at a code file
+    HEXDUMP -i A.CODE >A.HEX   Intel Hex into a file (OBJCOPY turns it back)
+SEE ALSO
+    OBJCOPY, CAT -A
+
+%% OBJCOPY
+NAME
+    OBJCOPY - a hex dump or Intel Hex back into a file
+SYNOPSIS
+    OBJCOPY [-I ihex|hexdump] [-O binary] [INFILE [OUTFILE]]
+DESCRIPTION
+    Reads the listing HEXDUMP made (either form, or the same style by another
+    program) and writes the bytes it describes.  The offsets (the addresses of
+    Intel Hex) place the bytes: the first one is where the file starts, a gap
+    is filled with 0 bytes, going back is an error.  Intel Hex checksums are
+    checked.  No INFILE, or -: the standard input; no OUTFILE: the standard
+    output.  UCSD files do not keep a length: an OUTFILE that is not .TEXT,
+    .C or .H is whole 512-byte blocks, the last one filled up with 0 bytes.
+OPTIONS
+    -I ihex      the input is Intel Hex
+    -I hexdump   the input is a HEXDUMP listing (hex is the same)
+    (no -I)      the first non-blank character decides: ':' is Intel Hex
+    -O binary    the output format; the only one
+EXAMPLES
+    OBJCOPY A.HEX B.CODE                  Intel Hex into a code file
+    HEXDUMP A.CODE | OBJCOPY - B.CODE     a round trip through a pipe
+SEE ALSO
+    HEXDUMP
+
+%% MORE
+NAME
+    MORE - a file a screen at a time
+SYNOPSIS
+    MORE [-N] [-s] [-i] [+N] [FILE ...]
+DESCRIPTION
+    Shows the files a screen at a time; no FILE or - is the standard input.
+    At the --More--(NN%) prompt (NN%: how far into the file) the keys below
+    work.  Long lines wrap, tabs go to a multiple of 8, control characters
+    show as ^X and bytes of 128 and up as M-x.  When the output is not the
+    screen (MORE A.C >B.TEXT) it is just the files.  With several files each
+    starts under its name.  Forward only: LESS goes back too.
+OPTIONS
+    -N     N lines to a screen (else the screen less the prompt line)
+    -s     squeeze several empty lines into one
+    -i     searches ignore case
+    +N     start at line N
+KEYS
+    SPACE f ^F z PgDn   the next screen        RETURN j Down  the next line
+    wheel down          3 lines                d ^D           half a screen
+    s                   skip a screen          /text  n       search, again
+    =                   the line number        h  ?           help
+    q Q ESC             quit
+EXAMPLES
+    MORE A.C           MORE -20 +100 A.C        DIR | MORE
+SEE ALSO
+    LESS
+
+%% LESS
+NAME
+    LESS - a file a screen at a time, forwards and backwards
+SYNOPSIS
+    LESS [-NSiF] [+N] [FILE ...]
+DESCRIPTION
+    Shows the files on the screen and lets you move in them in both
+    directions: a file of any size (it reads 1 KB pages as the keys need them
+    and keeps a sparse index of line starts).  No FILE: the standard input
+    when it was redirected (DIR | LESS, LESS <FILE).  .TEXT, .C, .H and .BAS
+    files are text; any other file is read as the bytes it holds (a line ends
+    at a 0A).  Tabs go to a multiple of 8, control characters show as ^X,
+    bytes of 128 and up as M-x.  When the output is not the screen it is just
+    the files.  Needs emulator 2.04 (the console's scroll codes).
+OPTIONS
+    -N   line numbers
+    -S   chop long lines (else they wrap)
+    -i   searches ignore case
+    -F   quit at once if the file fits on the screen
+    +N   start at line N
+KEYS (a number before a command is its count)
+    SPACE f ^F z PgDn    forward a screen       b ^B w PgUp   back a screen
+    RETURN j e ^N Down   forward a line         k y ^Y ^P Up  back a line
+    mouse wheel          3 lines                d ^D          half a screen forward
+    u ^U                 half a screen back     g < Home      the first line (Ng: line N)
+    G > End              the last line (NG)     p  N%         N% of the way into the file
+    /text  ?text         search forward, back (the line goes to the top); n N again
+    :n  :p  :x           the next, previous, first file
+    =  ^G  :f            where you are         r ^R ^L        draw again
+    h                    help                  q Q :q ZZ      quit
+EXAMPLES
+    LESS -N A.C      line numbers         LESS +100 A.C   start at line 100
+    DIR | LESS       a listing            MAN VI | LESS   a manual page
+SEE ALSO
+    MORE, CAT, GREP
+
+%% BINDERC
+NAME
+    BINDERC - the Binder: your GOTOXY into SYSTEM.PASCAL
+SYNOPSIS
+    BINDERC [FILE]
+DESCRIPTION
+    The Pascal System's Binder, BINDER.CODE, rewritten in UCSD-C (its Pascal
+    source is lost); it makes the same SYSTEM.PASCAL.  It puts the
+    GOTOXY(X, Y: INTEGER) procedure of your own -- the first procedure of the
+    code file FILE (segment 0, a compiled Pascal program) -- into SYSTEM.PASCAL
+    of the prefix volume, which is replaced.  Run SETUP too, so the system
+    knows your terminal.  Back up the boot disk first.  From X(ecute, with no
+    FILE, it asks for the name.  A name that is not found as typed is tried with
+    .CODE added.
+OPTIONS
+    FILE   the code file with the GOTOXY procedure
+EXAMPLES
+    BINDERC MYGOTO     (MYGOTO.CODE, with the prefix at the boot volume)
+
+%% SHELL
+NAME
+    SHELL - the command line (S at the Command: prompt; SYSTEM.SHELL)
+SYNOPSIS
+    COMMAND [ARGS] [<FILE] [>FILE | >>FILE]    A | B | C    @FILE
+DESCRIPTION
+    The prompt is where names without a volume are: the path (BIGGY:/A/B> )
+    or the prefix volume (BIGGY:> ).
+    Runs programs (a name without a volume is looked for on the path, CD,
+    then on every disk, and when several have it you pick one with a key; a
+    path such as A/PROG runs the code file in that sub-volume, where it is)
+    and its own commands below.
+    The command line keeps the last 10 commands (#4:SYSTEM.CMDS): Up and Down
+    bring them back; Left, Right, Home, End move, Insert switches between
+    inserting and typing over, Delete and Backspace delete, ESC clears the line.
+COMMANDS (upper or lower case)
+    CD [#n | n | VOL | *]      the prefix volume; CD alone shows it
+    CD PATH                    a sub-volume (CD WORK:/A/B, CD A, CD ..): names
+                               without a volume are in it, in programs too
+                               (CD A: the sub-volume A here, else volume A)
+    DIR [-E] [-S | -N] [VOL: | #n:][PATTERN]  files (* or = any characters,
+                               ? any one); -E: first block, bytes in the last,
+                               unused areas; -S by size (largest first), -N by
+                               name (else in the order of their blocks); the
+                               time of day when files have one (BIGGY 1.34)
+    TYPE [VOL: | #n:]NAME      a text file on the console (wildcards: each one);
+                               a data file of lines ending in CR (NAME.LST) too
+    DELETE [VOL: | #n:]PAT     delete (with wildcards it lists them and asks, Y)
+    WHEREIS [VOL: | #n:]PAT    which disks have the file, in which sub-volume
+    VOLUMES (VOLS)             every disk on line: unit, volume, files, blocks;
+                               then the volumes not on line that MOUNT can put
+                               on a unit (emulator 2.18; the RP2040's flash)
+    COPY SRC [DEST]            copy (DEST a volume, a sub-volume or, for one
+                               file, a name; no DEST: here; a sub-volume
+                               copies whole)
+    MOVE SRC DEST              copy, then SRC goes (a file of the new name
+                               that is there is replaced, as with COPY)
+    RENAME [VOL: | #n: | PATH]NAME NEW   one file's new name
+    MKDIR NAME [BLOCKS]        a sub-volume: a data file (100 blocks) that
+                               holds a volume of its own (77 files)
+    RMDIR NAME                 a sub-volume goes (with files: after a Y; not
+                               the shell's path); DELETE leaves them alone
+    PWD                        where names without a volume are (the prompt)
+    MEM                        the shell's free memory
+    @FILE                      a batch file: the lines of FILE (FILE.TEXT when
+                               the name has no '.') run one after the other, as
+                               if typed; empty lines and lines that start with
+                               ' are comments; @OTHER in it runs OTHER there (4
+                               deep); a program that ends with an exit status
+                               other than 0 stops it -- not on a line that
+                               starts with - (MAKE's recipes may)
+    BYE                        back to the Command: prompt
+REDIRECTION AND PIPES
+    COMMAND >FILE     what the command writes goes into FILE (.TEXT: a text file)
+    COMMAND >>FILE    appended to FILE
+    COMMAND <FILE     FILE is the command's standard input
+    A | B | C         A's output is B's input, B's is C's (up to 8 programs)
+    \>  \<  \|        an ordinary character (GREP p-\>q A.C)
+    This works for the shell's own commands and for programs whose main takes
+    arguments (every program on TOOLS:).  The files of a pipe are
+    #4:PIPE1.TEXT and PIPE2.TEXT; they go when it ends.
+SUB-VOLUMES
+    A sub-volume is a data file whose blocks 2..5 are a directory.  Its files
+    are VOL:A/NAME or VOL:/A/NAME, and they nest (VOL:/A/B/NAME); a \ is a /
+    in a path (VOL:\A\NAME, as Windows writes it); . is here and .. the
+    sub-volume that holds it (COPY X.C .., DIR .., CC ../X); a name
+    without a volume is on the path (CD).  Every program that opens files with
+    fopen takes such paths, and so does X(ecute at the Command: prompt (BIGGY
+    1.26); DIR, TYPE, DELETE, WHEREIS, COPY, MOVE and RENAME
+    take VOL:/A/PATTERN (COPY X.C A: into sub-volume A).  DIR A lists what is
+    in sub-volume A; DIR marks sub-volumes "Sub-volume".  The wildcards of
+    GREP, LC, WC do not reach into sub-volumes yet.
+KEYS WHILE A PROGRAM RUNS (emulator 2.06)
+    `         the break key: stops a program that is not reading keys
+    ^S  ^Q    stop and start the console output
+EXAMPLES
+    DIR #5:= >LIST.TEXT        GREP int *.C | MORE        CAT A.C B.C >ALL.TEXT
+    MKDIR #5:WORK 300          CD #5:/WORK                CAT X.C >WORK/X.C
+    @BASIC:INSTALL             (BASIC:INSTALL.TEXT: MOVE BASIC:BC2.CODE BASIC:BC.CODE ...)
+SEE ALSO
+    MAN GREP, CAT, LESS
+
+%% SED
+NAME
+    SED - a stream editor: change the lines of files with a script
+SYNOPSIS
+    SED [-nEsur] [-i[SUFFIX]] [-e SCRIPT] [-f SCRIPTFILE] [SCRIPT] [FILE ...]
+DESCRIPTION
+    Every line of the files (the standard input when there is no FILE or it is -)
+    goes into the pattern space; the commands whose address selects it are run
+    in order; the pattern space is written (unless -n) and the next line is read.
+    Without -e and -f the first word that is not an option is the script.
+    A line is cut at 499 characters.  Regular expressions: see below.  The
+    shell takes < > | as redirections and pipes: write \< \> \| (they reach SED
+    as the character) or put the script in a file (-f).  A word with a blank in
+    it cannot be typed at the shell either: use -f.
+OPTIONS
+    -n           do not print the pattern space at the end of a cycle (p does)
+    -e SCRIPT    add the commands (several -e: one script, a line each)
+    -f FILE      commands from FILE (a text file, one command a line)
+    -E  -r       extended regular expressions (ERE: ( ) { } | + ? need no backslash)
+    -s           the files are separate: line numbers and $ are per file
+    -i[SUFFIX]   edit the files in place (implies -s); with a SUFFIX the original
+                 is kept with it before the extension: B.TEXT, -i.BAK: B.BAK.TEXT
+    -u  -z       ignored
+ADDRESSES (before a command; two with a comma select a range; ! after: the others)
+    N            line N                 $         the last line
+    /re/  \cREc  lines that match (add I after the closing / to ignore case)
+    first~step   first, first+step, ...  addr1,+N  addr1 and the N lines after it
+    addr1,~N     to the next multiple of N   0,/re/  like 1,/re/ but /re/ may match line 1
+    // (empty)   the last regular expression used
+COMMANDS
+    {  }         a block of commands for the selected lines
+    =            print the line number          l       print the pattern space unambiguously
+    a TEXT       append the TEXT after the cycle (also: a\ then the lines, \ at the end
+                 of a line continues the text)  i TEXT  print TEXT now   c TEXT  replace
+                 the line(s) (a range: once at its end)
+    d  D         delete the pattern space; D: up to the first newline and restart
+    g  G         pattern space := / += hold space          h  H   hold space := / += pattern space
+    x            swap the two               z       empty the pattern space
+    n  N         next line (printing, unless -n) / append the next line after a newline
+    p  P         print the pattern space / up to the first newline
+    q [N]  Q [N] quit (q prints first); exit status N
+    r FILE       append the lines of FILE after the cycle     w FILE   write the pattern space there
+    s/re/new/F   substitute (below)             y/abc/xyz/   replace each character
+    b [L]  t [L]  T [L]  branch to label L (the end of the script when none): always, if
+                 an s made a change since the last line was read or t, if not
+    :L           a label                        #       a comment (#n on line 1 is -n)
+SUBSTITUTE s/re/new/F
+    Any character instead of / ; \ before it makes it an ordinary character.  In NEW:
+    & the match, \1 .. \9 a group, \n newline, \t tab, \& an ampersand, \U \L upper / lower
+    case until \E, \u \l the next character.  Flags F: g every match, N the Nth (with g: the
+    Nth and after), p print, w FILE write, i I ignore case.
+REGULAR EXPRESSIONS (basic form; the extended one in brackets)
+    c  .  [abc]  [^abc]  [a-z]  [[:alpha:]]  a character, any, one of, not, range, a class
+    ^  $         the line's start, end          \(  \)  ( )  a group (\1 .. \9 match it again)
+    x*  x\+  x\?  x\{m,n\}   (ERE x+ x? x{m,n})  repeat x       a\|b  (ERE a|b)  either
+    \w \W \s \S  word / blank characters   \b \B \< \>  word edges   \n \t  newline, tab
+    The first alternative that works is taken (POSIX takes the longest).
+EXAMPLES
+    SED s/foo/bar/g A.TEXT       every foo to bar          SED -n /TODO/p A.C  lines with TODO
+    SED 1d A.TEXT                without the first line    SED $!N;s/\n/+/ A.TEXT   join pairs
+    SED -i.BAK s/a/b/ A.TEXT     in place, the original in A.BAK.TEXT
+    DIR | SED -n s/\([A-Z]*\).*/\1/p   the first word of each line
+    SED -f FIX.TEXT A.C >B.C     a script file
+SEE ALSO
+    GREP, CAT, DIFF
+
+%% DIFF
+NAME
+    DIFF - what differs between two text files
+SYNOPSIS
+    DIFF [-iwbBqs] [-u | -U N | -c | -C N] FILE1 FILE2
+DESCRIPTION
+    Compares FILE1 and FILE2 line by line and prints what must change in FILE1
+    to get FILE2.  One of the two may be - (the standard input).  Exit status
+    0: the same, 1: different, 2: trouble (a file that cannot be opened, a bad
+    option).  Files that are not text (.TEXT, .C, .H and .BAS are text) are
+    compared byte for byte: "Binary files A and B differ".  The files are read
+    once, a window at a time (any size): the next lines two files have in common
+    are looked for 40 lines ahead, a larger change comes out as that much deleted
+    and added, one piece after another; the diff is always correct (PATCH-style)
+    but not always the shortest.
+OUTPUT FORMS
+    (none)     normal: 3c3, 5a6,7 or 8,9d7, then the lines: < FILE1's, > FILE2's
+    -u  -U N   unified: --- FILE1  +++ FILE2  and @@ -a,b +c,d @@ hunks, lines with a
+               blank, - or +; N lines of context (3 without N)
+    -c  -C N   context: *** FILE1  --- FILE2, hunks of FILE1's lines then FILE2's, the
+               changed ones marked ! - +; N lines of context (3)
+OPTIONS
+    -i   ignore case        -w   ignore all blanks     -b   ignore changes in the amount
+    -B   ignore lines that are empty (added or removed)
+    -q   only say whether the files differ ("Files A and B differ")
+    -s   say when they are the same ("Files A and B are identical")
+EXAMPLES
+    DIFF OLD.C NEW.C              DIFF -u OLD.C NEW.C >FIX.TEXT
+    DIFF -iw A.TEXT B.TEXT        DIFF -q A.TEXT B.TEXT
+    CAT A.C | DIFF - B.C          a pipe as FILE1
+SEE ALSO
+    PATCH, SED, CAT, GREP
+%% WC
+NAME
+    WC - count the lines, words and bytes of files
+SYNOPSIS
+    WC [-clmwL] [FILE ...]
+DESCRIPTION
+    Writes the number of lines, words and bytes of each FILE and, for more than
+    one, a line "total".  No FILE or a FILE of - is the standard input.  A FILE
+    may have the wild cards of DIR: * or = (any characters) and ? (any one) in
+    the name, after an optional VOL:, #n: or path (WC *.C, WC #5:*.TEXT, WC
+    A/*.C: in a sub-volume); WC expands
+    them itself (the shell does not): every file that matches is counted, and
+    "no file matches" is said, status 1, when none does.  The
+    counts are right-aligned in the width of the largest one, in the order
+    lines, words, characters, bytes, longest line; the file name follows.  A
+    line is what ends in a newline, a word is a run of characters that are not
+    blanks (space, tab, CR, VT, FF).  .TEXT, .C, .H and .BAS files are text
+    files (counted as the lines are read); other files are read as the bytes
+    they hold, whole 512-byte blocks.  Exit status 1 when a file cannot be
+    opened.
+OPTIONS
+    -l   the lines          -w   the words
+    -c   the bytes          -m   the characters (the same: one byte each)
+    -L   the length of the longest line (a tab goes to the next multiple of 8)
+    With none of them: -lwc.  Several in one word (-lw) are all right.
+EXAMPLES
+    WC A.C                  WC -l A.C B.C
+    WC -l *.C               WC -w #5:*.TEXT
+    DIR | WC -l             LC -1 *.CODE | WC -l
+    WC -L README.TEXT
+SEE ALSO
+    LC, CAT, GREP
+%% KRUNCH
+NAME
+    KRUNCH - move a disk's files down: its free blocks in one area
+SYNOPSIS
+    KRUNCH [-y] [-r] [VOL: | #n | PATH]
+DESCRIPTION
+    The unused blocks between the files of a disk (left by files deleted,
+    or shorter than the room they had) become one area at the end of the
+    disk, so that a big new file finds room: each file with unused blocks
+    before it is copied down, and the directory is written again after each
+    one.  The disk is the prefix volume (CD sets it), or VOL:, unit #n, or
+    * (the system volume); a PATH with a / is a sub-volume (KRUNCH A/,
+    KRUNCH #5:/A/B).  KRUNCH says what it will do and asks first, one
+    key: Y goes on.  A code file that is running (SYSTEM.PASCAL, the shell,
+    KRUNCH itself) may move: KRUNCH tells the operating system where it
+    went.  It will not krunch the disk its own output goes to (KRUNCH >F).
+    DIR -E shows the unused areas.  Exit status 0: done (or nothing to
+    move), 1: not Y, 2: no such disk or a bad option, 3: a disk error (the
+    files moved so far stay moved, the others where they were).
+OPTIONS
+    -y   no question: krunch at once
+    -r   every sub-volume in it too, at any depth (each one before the
+         volume that holds it), and no question; KRUNCH -r * krunches every
+         disk on line and all their sub-volumes (without -r, * is the
+         system volume).  The exit status is the worst of them
+EXAMPLES
+    KRUNCH                  the prefix volume, after Y
+    KRUNCH -y #5            unit 5, at once
+    KRUNCH -r UCSD-C:       UCSD-C: and every sub-volume in it
+    KRUNCH -r *             every disk on line, every sub-volume
+    KRUNCH #5:/A            the sub-volume A on unit 5
+    DIR -E #5:              the unused areas, before and after
+SEE ALSO
+    SHELL (DIR -E, MKDIR), GROW, SHRINK, LC
+
+%% GROW
+NAME
+    GROW - make a sub-volume or a volume bigger (or smaller)
+SYNOPSIS
+    GROW NAME +N | -N | N
+DESCRIPTION
+    The sub-volume NAME (made with the shell's MKDIR: A, #5:A, #5:/A/B) or
+    the volume NAME (#5:, WORK:) becomes N blocks bigger (+N), N blocks
+    smaller (-N) or N blocks (N).  A sub-volume grows into the free blocks
+    right after it; when they are not free it is moved, whole, to a free area
+    that holds it, and when no area does, what holds it (a sub-volume or the
+    volume) is krunched first (as KRUNCH does).  When even that leaves too
+    few free blocks, what holds it grows first, by what it lacks, in the same
+    way -- and so on up to the volume.  A volume grows its disk image on the
+    PC (emulator 2.09 or later).  Each step is shown with its full name
+    (WORK:/A/B).  A smaller size works as SHRINK.  Exit status 0: done, 1: a
+    bad size, 2: NAME is not a sub-volume or a volume (or GROW's own output
+    is on that disk), 3: no room (the PC's disk), or a disk error.
+EXAMPLES
+    GROW WORK +100          100 blocks more for WORK
+    GROW #5:/A/B 400        B in A on unit 5: 400 blocks (A, and the
+                            volume, grow first if they must)
+    GROW #5: +1000          the volume on unit 5 (and its disk image)
+SEE ALSO
+    SHRINK, KRUNCH, SHELL (MKDIR, RMDIR)
+
+%% SHRINK
+NAME
+    SHRINK - make a sub-volume or a volume smaller (or bigger)
+SYNOPSIS
+    SHRINK NAME [-N | +N | N]
+DESCRIPTION
+    The sub-volume NAME (A, #5:A, #5:/A/B) or the volume NAME (#5:, WORK:)
+    becomes N blocks smaller (-N), N bigger (+N) or N blocks (N), as GROW:
+    the same size syntax.  Without a size it becomes as small as its
+    directory and files let it be: no free blocks are left in it.  When its
+    files reach past the new end it is krunched first (its files moved
+    down, as KRUNCH does), and only then; it cannot be smaller than its
+    directory and its files (it says how many blocks they take), and a
+    sub-volume not smaller than 7 blocks.  The blocks a sub-volume gives up
+    are free in what holds it; a volume's disk image on the PC is cut to
+    its new size (emulator 2.09 or later).  Exit status 0: done, 1: a bad
+    size, 2: NAME is not a sub-volume or a volume, 3: too many files for
+    the size, or a disk error.
+EXAMPLES
+    SHRINK WORK -50         50 blocks fewer
+    SHRINK #5:/A/B 60       B in A on unit 5: 60 blocks
+    SHRINK WORK             WORK holds its files and no free blocks
+    SHRINK #5:              the volume on unit 5 too (and its disk image)
+SEE ALSO
+    GROW, KRUNCH, SHELL (MKDIR, RMDIR)
+
+%% LC
+NAME
+    LC - list the file names of a disk in columns
+SYNOPSIS
+    LC [-1xFsrSC] [VOL: | #n: | PATH][PATTERN ...]
+DESCRIPTION
+    Lists the files of a disk by name, sorted (case does not matter), down
+    columns as wide as the console.  A PATTERN may have * or = (any characters)
+    and ? (any one character); with VOL:, #n: or a path (A/, #5:/A/B/) before
+    it the files are there, otherwise on the shell's path or the prefix volume
+    (CD sets them).  No PATTERN is every file; a sub-volume's name (LC A) is
+    every file in it.  With more than one PATTERN each is listed under a line
+    with the name of its disk or sub-volume.
+    When the output goes to a file or a pipe the names come one on a line (for
+    WC, GREP, SED), unless -C is there.  Exit status 1: a PATTERN matched
+    nothing, 2: a disk is not on line or a bad option.
+OPTIONS
+    -1   one name on a line        -x   fill the rows first, not the columns
+    -F   a * after the names of CODE files
+    -s   the size in blocks before each name
+    -r   the order reversed        -S   the biggest files first
+    -C   columns also when the output is not the console
+EXAMPLES
+    LC                      LC -F *.CODE
+    LC #5: #4:*.TEXT        LC -s -S
+    LC -1 *.C | SED s/.C//
+SEE ALSO
+    WC, SHELL
+%% PATCH
+NAME
+    PATCH - apply a diff to a file
+SYNOPSIS
+    PATCH [-RsbClN] [-F N] [-pN] [-o OUT] [-i PATCHFILE] [FILE]
+DESCRIPTION
+    Reads a diff (DIFF's, or the host's diff -u, -c or normal output) from
+    PATCHFILE or the standard input and applies it to FILE.  Without FILE the
+    names come from the diff's "--- old" / "+++ new" (or "*** old" / "--- new")
+    headers, as many files as it holds (a normal diff has none: give FILE).  A
+    hunk is looked for where it says, then up to 60 lines either side, then
+    again with up to 2 lines of context left out at each end (fuzz); what it
+    finds is reported ("Hunk #1 succeeded at 12 (offset 3 lines)", "... with
+    fuzz 1").  A hunk that fits nowhere is written to NAME.REJ.TEXT (the
+    suffix goes before the extension) and said ("Hunk #2 FAILED at 40."); the
+    other hunks are applied anyway.  The result is written when the whole file
+    is done.  A hunk may have up to 190 lines.  Exit status 0: all applied,
+    1: some hunk failed, 2: trouble (no such file, bad option, no hunks).
+OPTIONS
+    -R   undo the patch (the patch is of the changes in the other direction)
+    -b   keep the original as NAME.ORIG.TEXT
+    -C   check only: say what would happen, change nothing
+    -o OUT   write the result to OUT, the file stays as it was
+    -i PATCHFILE   the diff is in this file (otherwise the standard input)
+    -F N   the most fuzz to allow (default 2)
+    -pN  strip N leading parts (up to a /) from the names in the headers
+    -s   silent: only the errors     -l  blanks match any amount of blanks
+    -N   accepted, ignored
+EXAMPLES
+    DIFF -u OLD.C NEW.C >FIX.TEXT   then   PATCH -i FIX.TEXT OLD.C
+    PATCH OLD.C < FIX.TEXT          PATCH -R -i FIX.TEXT NEW.C
+    PATCH -p1 -i CHANGES.TEXT       (names like a/x.c from a host's diff -r)
+SEE ALSO
+    DIFF, SED
+
+%% ECHO
+NAME
+    ECHO - write its arguments
+SYNOPSIS
+    ECHO [-neE] [ARG ...]
+DESCRIPTION
+    Writes the ARGs with one blank between them, then a new line, on the
+    standard output, as echo(1) does.  The shell splits the line at blanks
+    and takes no quotes: several blanks between two words become one, and
+    a blank that must stay is \040 (with -e).  A word of n, e and E only
+    after a - is an option; the first other word and all after it are
+    written.
+OPTIONS
+    -n   no new line at the end
+    -e   the backslash escapes stand for characters:  \\ \a \b \e \f \n \r
+         \t \v, \0NNN (octal, up to 3 digits), \xHH (hex), and \c: nothing
+         more is written, not even the new line
+    -E   they do not (the default)
+EXAMPLES
+    ECHO hello world >A.TEXT     ECHO -n more >>A.TEXT
+    ECHO -e one\ttwo             ECHO -e three\040\040blanks
+SEE ALSO
+    CAT, TEE, SHELL
+
+%% HEAD
+NAME
+    HEAD - the first lines (or bytes) of files
+SYNOPSIS
+    HEAD [-n [-]N] [-c [-]N] [-N] [-qv] [FILE ...]
+DESCRIPTION
+    Writes the first 10 lines of each FILE, as head(1) does.  With more
+    than one FILE each starts with a header ==> NAME <==, and an empty line
+    comes before every header but the first.  No FILE or a FILE of - is the
+    standard input.  A FILE may have the wild cards of DIR (* = ?) after
+    VOL:, #n: or a path; HEAD expands them.  .TEXT, .C, .H and .BAS files
+    are text files; others are the bytes they hold, whole 512-byte blocks.
+    "All but the last N" reads the input twice, which a file, <FILE and a
+    pipe allow, the console does not.  Exit status 1 when a FILE cannot be
+    opened or no file matches.
+OPTIONS
+    -n N    the first N lines          -N   the same
+    -n -N   every line but the last N
+    -c N    the first N bytes          -c -N   every byte but the last N
+    -q      no headers                 -v      a header for one FILE too
+    N may end in b (512), k or K (1024), kB (1000), M or MB.
+EXAMPLES
+    HEAD A.C                 HEAD -3 *.TEXT
+    HEAD -n -2 A.TEXT        DIR | HEAD -5
+SEE ALSO
+    TAIL, CAT, LESS
+
+%% TAIL
+NAME
+    TAIL - the last lines (or bytes) of files
+SYNOPSIS
+    TAIL [-n [+]N] [-c [+]N] [-N] [+N] [-qv] [FILE ...]
+DESCRIPTION
+    Writes the last 10 lines of each FILE, as tail(1) does, with headers
+    ==> NAME <== as HEAD.  No FILE or a FILE of - is the standard input.  A
+    FILE may have the wild cards of DIR (* = ?) after VOL:, #n: or a path.
+    The last lines are found by reading the input twice (no memory is
+    needed for them): from a file, <FILE or a pipe, not from the console;
+    +N reads once.  -f (follow a growing file) is not possible: one program
+    runs at a time.  Exit status 1 when a FILE cannot be opened or no file
+    matches.
+OPTIONS
+    -n N    the last N lines           -N   the same
+    -n +N   from line N on             +N   the same
+    -c N    the last N bytes           -c +N   from byte N on
+    -q      no headers                 -v      a header for one FILE too
+    N may end in b (512), k or K (1024), kB (1000), M or MB.
+EXAMPLES
+    TAIL A.C                 TAIL -n 3 *.TEXT
+    TAIL -n +100 A.TEXT      SORT A.TEXT | TAIL -1
+SEE ALSO
+    HEAD, CAT, LESS
+
+%% SORT
+NAME
+    SORT - sort the lines of files
+SYNOPSIS
+    SORT [-bdfinrsuc] [-t C] [-k KEY ...] [-o FILE] [-S N] [-T VOL] [FILE ...]
+DESCRIPTION
+    Writes the lines of all the FILEs, sorted, as sort(1) does in the C
+    locale: by the bytes' values (upper case before lower), lines with
+    equal keys in the order of their bytes (unless -s or -u).  No FILE or
+    a FILE of - is the standard input; wild cards (* = ?) as HEAD.  What
+    does not fit in memory is sorted a part at a time into temporary files
+    (SORTTMPn.TEXT on the prefix volume, or -T's) and merged, four at a
+    time; they are removed.  Exit status 2 on an error, 1 when -c finds a
+    line out of order.
+    The P-System gives a new file the largest free area of its disk until
+    it is closed: while the output goes into a new file (>FILE, a pipe's
+    #4:PIPE1.TEXT) the temporary files and -o FILE cannot be made on the
+    same disk.  -T VOL: and -o on another disk, or >FILE[*] (half the
+    area), leave room.
+OPTIONS
+    -b      leading blanks of a key do not count
+    -d      only blanks, letters and digits count
+    -f      lower case sorts as upper case
+    -i      only printable characters count
+    -n      by the number at the key's start: blanks, -, digits, . digits
+    -r      backwards
+    -s      stable: lines with equal keys keep their order
+    -u      of lines with equal keys only the first
+    -c      only check the order: the first line out of order is said
+    -t C    fields are separated by C (\t a tab, \040 a blank); without it
+            a field is its leading blanks and what follows them
+    -k KEY  F[.C][OPTS][,F[.C][OPTS]]: from field F (its character C) to
+            the end of the second field (its character C), or to the end of
+            the line; OPTS b d f i n r for this key only (a key without
+            them takes -b -d -f -i -n -r).  Several -k are compared in turn
+    -o FILE the result to FILE (it may be one of the inputs)
+    -S N    at most N bytes of memory for lines (N may end in b, k, M)
+    -T VOL  the temporary files on VOL: (#n, a path)
+EXAMPLES
+    SORT A.TEXT              SORT -u -f WORDS.TEXT
+    DIR | SORT -k2n          SORT -t: -k3,3n -k1 A.TEXT
+    SORT -o A.TEXT A.TEXT    SORT -T #9 BIG.TEXT >#5:SORTED.TEXT
+SEE ALSO
+    UNIQ, CUT, TR
+
+%% UNIQ
+NAME
+    UNIQ - write a run of the same line once
+SYNOPSIS
+    UNIQ [-cdDiu] [-f N] [-s N] [-w N] [INPUT [OUTPUT]]
+DESCRIPTION
+    Writes the lines of INPUT (or the standard input; - is it too) to
+    OUTPUT (or the standard output), each run of lines that are the same,
+    one after the other, once -- as uniq(1) does.  Only lines next to each
+    other are compared: SORT first to find every copy (SORT A | UNIQ -c).
+    OUTPUT cannot be on the disk of a >FILE being written (see SORT).
+OPTIONS
+    -c     each line with how many times it came, 7 wide, before it
+    -d     only lines that came more than once (once each)
+    -D     every line of each run of more than one
+    -u     only lines that came once
+    -i     upper and lower case are the same
+    -f N   the first N fields are not compared (blanks, then non-blanks)
+    -s N   then the first N characters are not compared either
+    -w N   at most N characters are compared
+EXAMPLES
+    SORT A.TEXT | UNIQ -c        UNIQ -d NAMES.TEXT
+    UNIQ -i A.TEXT B.TEXT        UNIQ -f 1 -c LOG.TEXT
+SEE ALSO
+    SORT, CUT
+
+%% TR
+NAME
+    TR - change or delete characters
+SYNOPSIS
+    TR [-cdst] SET1 [SET2]
+DESCRIPTION
+    Copies the standard input to the standard output, as tr(1) does: each
+    character of SET1 becomes the one at the same place in SET2 (SET2's
+    last one repeats when SET2 is shorter), or with -d is deleted.  A SET
+    holds characters, ranges (a-z), escapes (\n \t \r \f \v \a \b \\, \NNN
+    octal: \040 is a blank -- the shell takes no quotes), classes
+    ([:alpha:] [:digit:] [:alnum:] [:upper:] [:lower:] [:space:] [:blank:]
+    [:punct:] [:print:] [:graph:] [:cntrl:] [:xdigit:]), [c*N] (c N times)
+    and, in SET2, [c*] (c as often as SET1 needs).
+OPTIONS
+    -c   SET1 is every character that is not in it
+    -d   delete the characters of SET1
+    -s   a run of one character becomes one: of SET1, or with SET2 (also
+         with -d) of SET2, after the change
+    -t   SET1 is cut to SET2's length
+EXAMPLES
+    TR a-z A-Z <A.TEXT           TR -d \r <A.TEXT
+    TR -s \040 <A.TEXT           CAT A.C | TR -cs [:alnum:] \n
+SEE ALSO
+    SED, CUT
+
+%% CUT
+NAME
+    CUT - parts of each line: bytes, characters or fields
+SYNOPSIS
+    CUT -b LIST | -c LIST | -f LIST [-d C] [-sn] [--complement]
+        [--output-delimiter=S] [FILE ...]
+DESCRIPTION
+    Writes the parts of each line that LIST says, as cut(1) does, in the
+    order of the line, each once.  LIST is numbers from 1 and ranges with
+    commas between: 3, 2-5, 4- (to the end), -3 (from the start).  No FILE
+    or a FILE of - is the standard input; wild cards (* = ?) as HEAD.
+OPTIONS
+    -b LIST   these bytes          -c LIST   these characters (the same)
+    -f LIST   these fields: what is between the delimiters; a line
+              without one is written whole (unless -s)
+    -d C      the fields' delimiter, a tab when not given; an escape is
+              all right: \t, \040 (a blank), \\
+    -s        (-f) not the lines without a delimiter
+    -n        ignored
+    --complement            all but what LIST says
+    --output-delimiter=S    S between the fields (or byte ranges)
+EXAMPLES
+    CUT -c1-8 A.TEXT             DIR | CUT -c1-15
+    CUT -d: -f1,3 A.TEXT         CUT -d\040 -f2 A.TEXT
+SEE ALSO
+    SORT, TR, SED
+
+%% TEE
+NAME
+    TEE - copy the standard input to files as well
+SYNOPSIS
+    TEE [-ai] [FILE ...]
+DESCRIPTION
+    Copies the standard input to the standard output and to each FILE (at
+    most 6), as tee(1) does: a pipe's text kept on the way.  .TEXT, .C, .H
+    and .BAS files are text files.  A FILE cannot be on a disk where a new
+    file is being written at the same time: the output's >FILE, or the
+    pipe's #4:PIPE1.TEXT when TEE's output goes on through a pipe -- the
+    P-System gives that one the largest free area until it is closed.  Put
+    the FILE on another disk (a prefix that is not #4 does it).
+OPTIONS
+    -a   add to the end of each FILE (made when it is not there)
+    -i   ignored
+EXAMPLES
+    DIR | TEE #5:DIR.TEXT | GREP .C
+    CC A.C | TEE -a #5:LOG.TEXT
+SEE ALSO
+    CAT, SHELL (redirection, pipes)
+
+%% MAKE
+NAME
+    MAKE - bring targets up to date from their prerequisites
+SYNOPSIS
+    MAKE [-f FILE] [-nqBsik] [NAME=VALUE ...] [TARGET ...]
+DESCRIPTION
+    Reads MAKEFILE.TEXT (or -f FILE) and makes each TARGET (or the first
+    one there), as make(1) does: a target is made when its file is not
+    there, when a prerequisite is newer (by the files' dates and times of
+    day, to the second), or when it is .PHONY.  Everything to be made is
+    decided first; a target to be made counts as newer than all, so what
+    depends on it is made too.  One program runs at a time here, so MAKE
+    does not run the recipes itself: it writes them into #4:MAKEn.TEXT and
+    the shell runs them after it ends, as a batch file (each shown as it
+    starts; one that fails stops them, unless it starts with -).  Run it
+    from the shell.  Files' times need the systems of OS source revision
+    1.16 (BIGGY 1.34) and emulator 2.13 with its PC date and time on; a
+    file without one is the start of its day.
+THE MAKEFILE
+    NAME = VALUE  := (expanded now)  += (added)  ?= (if not set)
+    TARGET ... : PREREQUISITE ... [; RECIPE]
+    <blank or tab>RECIPE       a shell command (# lines skipped)
+    %.OBJ : %.C                a pattern rule; .C.OBJ : the same
+    .PHONY : NAME ...          include FILE
+    ifeq (A,B) ifneq (A,B) ifdef NAME ifndef NAME else endif
+    # a comment -- but #5: is a unit;  \ at a line's end: it goes on
+    A rule's colon must be followed by a blank, ; or the end of the line:
+    TOOLS:VI.CODE : VI.OBJ is a target on TOOLS:.  Names compare without
+    regard to case.
+    $(NAME) ${NAME} $(NAME:.C=.OBJ); $@ the target, $< the first
+    prerequisite, $^ all, $? the newer ones, $* the stem; the functions
+    subst patsubst strip wildcard basename notdir dir suffix addprefix
+    addsuffix filter filter-out sort words firstword if.  comma and space
+    hold , and a blank; MAKE is MAKE, CC is CC.  Built in: %.OBJ from %.C
+    (CC -C $*) and %.CODE from %.C (CC $*).  A link of several objects:
+      PROG.CODE : A.OBJ B.OBJ
+              CC -L $(basename $@)=$(subst $(space),$(comma),$(basename $^))
+    A recipe's @ is taken off (the shell shows every line); a CD in one
+    stays for the lines after it.  The shell gives a program 80
+    characters with its path: a recipe line longer than that leaves (64
+    at least), PROG ARGS with PROG one of $(ATFILE) (CC BC B2: programs
+    that read @FILE), runs as PROG @#4:MAKEnRk with ARGS in
+    #4:MAKEnRk.TEXT, a command a line (options and the word after them:
+    -O DIR, -Z -C NAME, -L OUT=A,B): the batch files of CC, BC and B2.
+    The volumes are built so: MAKE -f UCSD-C:MAKEFILE (everything),
+    MAKE -f TOOLS:/SRC/MAKEFILE (every tool) ...
+OPTIONS
+    -f FILE    the makefile (FILE, or FILE.TEXT)
+    -n         the recipes shown, not run
+    -q         nothing run: exit status 0 when all is up to date, 1 if not
+    -B         every target made
+    -i         every recipe's errors ignored (as a - before each)
+    -s, -k     ignored
+    NAME=VALUE  a variable, over the makefile's
+EXAMPLES
+    MAKE                     MAKE -n             MAKE CLEAN
+    MAKE -f TOOLS.MK VI.CODE  MAKE CFLAGS=-Z      MAKE -q
+SEE ALSO
+    TOUCH, DATE, SHELL (batch files), CC
+
+%% TOUCH
+NAME
+    TOUCH - set files' dates and times of day (make missing ones)
+SYNOPSIS
+    TOUCH [-acm] [-d DATE | -t STAMP | -r FILE] FILE ...
+DESCRIPTION
+    Gives each FILE the date and time of day of now -- the PC's (emulator
+    2.13, PC date and time on) -- or the one given, as touch(1) does.  A
+    FILE that is not there is made, empty.  Without the clock: today's
+    date (the system's) and no time of day.  A FILE may have the wild
+    cards of DIR (* = ?) after VOL:, #n: or a path: every file that
+    matches.  Years 1970 to 2069.  DIR shows the time; MAKE uses it.
+OPTIONS
+    -c         a FILE that is not there is not made
+    -a, -m     ignored (a file has one date and time here)
+    -d DATE    YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS
+    -t STAMP   [[CC]YY]MMDDhhmm[.ss]
+    -r FILE    that file's date and time
+EXAMPLES
+    TOUCH A.C                TOUCH *.C
+    TOUCH -d 2026-11-07T12:00 B.OBJ        TOUCH -r A.C B.C
+SEE ALSO
+    MAKE, DATE, SHELL (DIR)
+
+%% MOUNT
+NAME
+    MOUNT - give a disk unit another disk image
+SYNOPSIS
+    MOUNT [#n IMAGE | -u #n]
+DESCRIPTION
+    Without arguments: every disk unit, its volume and the image file
+    on the PC it is; then every volume there is to mount (emulator 2.18):
+    the .BLK files beside the boot disk's image -- on the RP2040 the volumes
+    in its flash, with their flash addresses -- and the unit each is on.  MOUNT #n IMAGE gives unit n the image IMAGE (or
+    IMAGE.BLK) from the folder of the image unit n has now (else the
+    boot disk's), as the emulator's File > Open Unit does; the old
+    image's file keeps what was written to it.  -u #n takes unit n's
+    image off.  Units 5 and 9 to 14 (not 4, the boot disk).  An IMAGE
+    has letters, digits, . _ and - only.  The new volume is read at
+    once, so its name finds it.  Needs emulator 2.14 (CSP 140, 141).
+    In a makefile: MOUNT in one recipe, then $(MAKE) -f a makefile
+    that names the files on that volume (MAKE decides before it runs
+    anything).  Status 0; 1 no such image, 2 a bad unit, 3 a bad name.
+EXAMPLES
+    MOUNT                    MOUNT #10 U132.A_PASCAL_COMPILER_SOURCE
+    MOUNT -u #10             MOUNT 12 TOOLS.BLK
+SEE ALSO
+    MAKE, SHELL (VOLUMES)
+
+%% DATE
+NAME
+    DATE - the date and time (or a file's)
+SYNOPSIS
+    DATE [-r FILE] [+FORMAT]
+DESCRIPTION
+    Writes the PC's date and time (emulator 2.13, PC date and time on), as
+    date(1) does in the C locale but without a time zone:
+      Sat Nov  7 12:34:56 2026
+    Without that clock: the date the system started with, and no time (a
+    FORMAT's time parts are --).  The date cannot be set here: it is the
+    PC's.  Two-digit years: 00-69 are 2000-2069, 70-99 are 1970-1999.
+OPTIONS
+    -r FILE    that file's date and time instead
+    +FORMAT    %Y %y %m %d %e %H %I %M %S %p %a %A %b %h %B %j %u %w %s
+               %D %F %T %R %n %t %%  (as date(1))
+EXAMPLES
+    DATE                     DATE +%F            DATE -r A.C
+    DATE +%Y%m%d >TODAY.TEXT
+SEE ALSO
+    TOUCH, MAKE, SHELL (DIR)

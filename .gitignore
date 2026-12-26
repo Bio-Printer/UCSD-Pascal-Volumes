@@ -1,0 +1,7 @@
+# The disk images in BLK_format/ are GitHub release downloads, not part of
+# the repository: tools/getvolumes.sh downloads them, tools/volrelease.sh
+# uploads a changed one (see README.txt, "WHERE THE BLK_format DISKS ARE").
+BLK_format/*.BLK
+BLK_format/*.zip
+*.zip
+__pycache__/

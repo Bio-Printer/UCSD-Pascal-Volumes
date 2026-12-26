@@ -1,0 +1,91 @@
+UCSD-C EXTRAS                                     volume TCEXTRA:
+
+Demo programs for UCSD-C (the compiler is on UCSD-C:, the test programs
+on TCTESTS:).  Every program is here as source (NAME.C) and ready to run
+(NAME.CODE):
+X(ecute TCEXTRA:NAME.  To compile one yourself, set the prefix to
+TCEXTRA: and X(ecute UCSD-C:CC, answer NAME.
+
+REBUILDING THEM:  from the shell, MAKE -f TCEXTRA:MAKEFILE (UCSD-C: and
+TOOLS: on line) compiles and links each program here whose source is
+newer than its code file (each leaves a NAME.OBJ as well); MAKE -B -f
+TCEXTRA:MAKEFILE all of them.
+
+SHELL is a small shell (its prompt is where names without a volume are:
+BIGGY:> , or BIGGY:/A/B>  after a CD into a sub-volume; PWD says it too):
+type a program's name (as for X(ecute), with
+arguments if you like, and it runs it, then comes back with its exit
+status.  A name without a volume (ARGS rather than TCEXTRA:ARGS) is
+looked for on the path (CD into a sub-volume) first, then on every disk
+on line; when several have it, SHELL lists them and you choose with one
+key (no RETURN).  A path (A/PROG, #5:/A/PROG) runs the code file in that
+sub-volume, where it is (no copy: the OS loads its segments from there);
+X(ecute at the Command: prompt takes such paths too (BIGGY 1.26).
+Its own commands:
+  CD #5 (or CD 5, CD VOL, CD *)  the prefix becomes unit 5's volume, as
+        the Filer's Prefix: later commands find their files there; CD
+        alone shows it.
+  CD PATH   a sub-volume (CD #5:/A, CD A/B, CD .., CD VOL: leaves it):
+        names without a volume are in it, for the shell and its programs.
+        CD A: the sub-volume A where you are, else the volume A.
+  MKDIR NAME [BLOCKS]   a sub-volume: a data file NAME (100 blocks unless
+        BLOCKS) whose blocks 2..5 are a directory of its own (77 files).
+        Its files are VOL:NAME/FILE or VOL:/NAME/FILE, and sub-volumes
+        nest (VOL:/A/B/FILE); a \ is a / (VOL:\A\FILE, as Windows
+        writes paths); . is here, .. the sub-volume that holds it (COPY
+        X.C .., DIR .., COPY #9:*.C with no DEST: here).  Programs open such paths like any name;
+        DIR, TYPE, DELETE, WHEREIS, COPY, MOVE and RENAME take them too
+        (DIR #5:/A/*.C, COPY X.C A, MOVE A/*.C #9:); not yet the
+        wildcards of GREP, LC and WC.
+        DIR A lists what is in A; DIR marks sub-volumes "Sub-volume".
+  RMDIR NAME   a sub-volume goes; with files in it, after a Y (not one
+        the shell's path is in).  DELETE leaves sub-volumes alone.
+  DIR [-E] [-S | -N] [VOL: or #5:][PATTERN]   the files of the prefix
+        volume (or VOL:, or unit 5) whose names match: * or = any
+        characters, ? any one (DIR *.C, DIR #9:, DIR TOOLS:/SRC/VI/*.C); ESC
+        stops a long list.  -E: each file's first block and bytes in its
+        last block too, and the unused areas between the files; -S sorts
+        the files by size (the largest first), -N by name (else they are in
+        the order of their blocks); -ES both.
+  TYPE [VOL: or #5:]NAME         a text file on the console; with
+        wildcards each file that matches, under its name.
+  DELETE (or DEL) [VOL: or #5:]PATTERN   deletes the files that match;
+        with wildcards it lists them and asks first (Y deletes).
+  WHEREIS [VOL: or #5:]PATTERN   the files that match on every disk on
+        line and in their sub-volumes (WHEREIS STDIO.H, WHEREIS *.C,
+        WHEREIS ALL*), or on the volume or in the sub-volume named.
+  VOLUMES (or VOLS)              every disk on line: unit, volume,
+        files, blocks used of its size; (boot) and (prefix) marked.
+  COPY SOURCE DEST    SOURCE: [VOL: or #5: or a path]PATTERN; DEST: a
+        volume or sub-volume (#9:, TOOLS:, A/, #5:/A/B/, or A when A is
+        a sub-volume) keeps the names, or for one file a new name
+        ([VOL:]NAME; no volume: the path or the prefix).  The copy keeps
+        the kind (a .C stays a text file), the date and the length; a
+        file of that name there is replaced.  A sub-volume copies whole.
+  MOVE SOURCE DEST    as COPY, then the original is deleted; in its own
+        directory only its name changes.
+  RENAME (or REN) [VOL: or #5: or a path]NAME NEWNAME   where it is.
+THE COMMAND LINE: Up and Down bring back the last 10 commands (kept in
+#4:SYSTEM.CMDS, so they are there the next time too); Left, Right, Home
+and End move in the line; Insert switches between inserting and typing
+over; Delete deletes the character at the cursor, Backspace the one
+before it; ESC clears the line.  Home, End, Insert and Delete need
+emulator 2.00 or later.
+  MEM   the shell's free memory;  BYE leaves it.
+MEMFREE shows a program's free memory: run it with X(ecute and from
+SHELL, it is the same (pexec leaves nothing of the shell in memory).
+ARGS does what its arguments say: from SHELL try ARGS, ARGS ADD 2 3,
+ARGS MUL 6 7, ARGS REPEAT 3 HELLO, ARGS ECHO A B C.  They need BIGGY 1.10
+or later.
+MEMMARK estimates another program's least free memory: MEMMARK FILL
+fills the free memory with a pattern, run the program, MEMMARK SCAN
+reports how much of the pattern is still intact (from X(ecute it asks
+F or S).  Only an estimate (see memgap in PSYS.H); the emulator's
+Options > Track Least Free Memory gives the exact figure.
+
+CMPCODE compares two files byte by byte (for .CODE files the program
+name in block 0 aside): after MAKE -f UCSD-C:/SRC/CC/MAKEFILE, compare
+UCSD-C:CC.CODE with UCSD-C:CC2.CODE, after MAKE -f UCSD-C:/SRC/LIB/MAKEFILE
+UCSD-C:/LIB/TCLIB.OBJ with UCSD-C:/LIB/TCLIB2.OBJ; it prints IDENTICAL.
+
+FILES.TEXT lists every file on this volume.

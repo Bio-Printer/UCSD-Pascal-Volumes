@@ -1,0 +1,109 @@
+TOOLS:  every file, the sub-volumes' too (A/NAME: NAME in the sub-volume A)
+
+  FILE                     BLOCKS  WHAT
+
+  README.TEXT                  24  what is on this volume
+  VI.CODE                      83  vi, the screen editor: VI NAME.C from the shell
+  GREP.CODE                    33  grep: GREP [-i] [-n] PATTERN FILES from the shell
+  CAT.CODE                     27  cat: CAT [-AbeEnstTuv] [FILE ...] from the shell
+  HEXDUMP.CODE                 26  hexdump: HEXDUMP [-i] [FILE ...] from the shell
+  OBJCOPY.CODE                 28  objcopy: OBJCOPY [-I ihex|hexdump] [INFILE [OUTFILE]]: a hex dump back into a file
+  MORE.CODE                    29  more: MORE [-N] [-s] [-i] [+N] [FILE ...] a screen at a time
+  LESS.CODE                    38  less: LESS [-NSiF] [+N] [FILE ...] forwards and backwards
+  SED.CODE                     51  sed: SED [-nEsur] [-i[SUF]] [-e S] [-f F] [S] [FILE ...] a stream editor
+  DIFF.CODE                    37  diff: DIFF [-iwbBqs] [-u|-U N|-c|-C N] FILE1 FILE2
+  WC.CODE                      29  wc: WC [-clmwL] [FILE ...] lines, words and bytes
+  LC.CODE                      28  lc: LC [-1xFsrSC] [VOL: | #n:][PATTERN ...] the file names in columns
+  KRUNCH.CODE                  28  krunch: KRUNCH [-y] [-r] [VOL: | #n | PATH] the files moved down, the free blocks in one area
+  GROW.CODE                    31  grow: GROW NAME +N | -N | N a sub-volume bigger (or smaller)
+  SHRINK.CODE                  31  shrink: SHRINK NAME [-N | +N | N] a sub-volume smaller (no size: no free blocks left)
+  PATCH.CODE                   39  patch: PATCH [-RsbClN] [-F N] [-pN] [-o OUT] [-i PATCHFILE] [FILE]
+  MAN.CODE                     27  man: MAN [-k WORD] [NAME ...] the manual pages (MAN.TEXT)
+  BINDERC.CODE                 29  BINDERC [FILE]: the Binder (puts your GOTOXY into SYSTEM.PASCAL)
+  ECHO.CODE                    18  echo: ECHO [-neE] [ARG ...] its arguments
+  HEAD.CODE                    28  head: HEAD [-n [-]N] [-c [-]N] [-qv] [FILE ...] the first lines
+  TAIL.CODE                    29  tail: TAIL [-n [+]N] [-c [+]N] [-qv] [FILE ...] the last lines
+  SORT.CODE                    37  sort: SORT [-bdfinrsuc] [-t C] [-k KEY] [-o F] [FILE ...] lines sorted
+  UNIQ.CODE                    27  uniq: UNIQ [-cdDiu] [-f N] [-s N] [-w N] [IN [OUT]] repeated lines once
+  TR.CODE                      29  tr: TR [-cdst] SET1 [SET2] characters changed or deleted
+  CUT.CODE                     29  cut: CUT -b|-c|-f LIST [-d C] [-s] [FILE ...] parts of lines
+  TEE.CODE                     24  tee: TEE [-ai] [FILE ...] the standard input to files as well
+  MAKE.CODE                    48  make: MAKE [-f FILE] [-nqBi] [NAME=VALUE] [TARGET ...] targets up to date
+  TOUCH.CODE                   33  touch: TOUCH [-c] [-d DATE | -t STAMP | -r FILE] FILE ... date and time
+  DATE.CODE                    28  date: DATE [-r FILE] [+FORMAT] the date and time
+  MOUNT.CODE                   27  mount: MOUNT [#n IMAGE | -u #n] a unit gets another disk image (emulator 2.14)
+  MAN.TEXT                    102  the manual pages MAN shows (one %% NAME entry a program: edit and add here)
+  SRC/                       2649  sub-volume: the tools' sources (a sub-volume each) and MAKEFILE.TEXT
+  SRC/README.TEXT               8  how to rebuild the tools
+  SRC/MAKEFILE.TEXT            22  MAKE -f TOOLS:/SRC/MAKEFILE: rebuilds the tools whose sources changed
+  SRC/VI/                     531  sub-volume: vi's source
+  SRC/VI/VIMAIN.C              38  vi: start, main loop, keys, files, the terminal (Linux)
+  SRC/VI/VISCREEN.C            48  vi: the screen, the status line, the cursor
+  SRC/VI/VITEXT.C              52  vi: moving in and changing the text, searching ...
+  SRC/VI/VICOLON.C             34  vi: the : commands
+  SRC/VI/VICMD.C               54  vi: the vi commands
+  SRC/VI/VIPAGE.C              30  vi: a window into big files (see vipage.h)
+  SRC/VI/VIPAGE2.C             42  vi: the rest of the window into big files: jumps ...
+  SRC/VI/VIUCSD.C              34  vi on UCSD Pascal II.0 with UCSD-C: the routines that
+  SRC/VI/VI.H                  42  vi's modules share this: configuration, globals
+  SRC/VI/VIPAGE.H              14  vi's window into big files (VI.SWAP)
+  SRC/GREP/                    76  sub-volume: grep's source
+  SRC/GREP/GREP.C              24  GREP [-i] [-n] PATTERN [VOL: | #n: | PATH]FILES  ...
+  SRC/CAT/                     61  sub-volume: cat's source
+  SRC/CAT/CAT.C                12  CAT [-AbeEnstTuv] [FILE ...]: the files, one after the ...
+  SRC/HEXDUMP/                 61  sub-volume: hexdump's source
+  SRC/HEXDUMP/HEXDUMP.C        12  HEXDUMP [-i] [FILE ...]: the bytes of the files (one ...
+  SRC/OBJCOPY/                 63  sub-volume: objcopy's source
+  SRC/OBJCOPY/OBJCOPY.C        14  OBJCOPY [-I ihex|hexdump] [-O binary] [INFILE ...
+  SRC/MORE/                    68  sub-volume: more's source
+  SRC/MORE/MORE.C              18  MORE [-N] [-s] [-i] [+N] [FILE ...]: the files a screen ...
+  SRC/LESS/                    96  sub-volume: less's source
+  SRC/LESS/LESS.C              40  LESS [-NSiF] [+N] [FILE ...]: the files a screen at a ...
+  SRC/SED/                    151  sub-volume: sed's source
+  SRC/SED/SED.C                50  SED [-nEsur] [-i[SUFFIX]] [-e SCRIPT] [-f SCRIPTFILE] ...
+  SRC/SED/SEDRE.C              30  SED's regular expressions: POSIX basic (BRE) and ...
+  SRC/SED/SED.H                 4  what SED.C and SEDRE.C share: the regular expression ...
+  SRC/DIFF/                    86  sub-volume: diff's source
+  SRC/DIFF/DIFF.C              32  DIFF [-iwbBqs] [-u|-U N|-c|-C N] FILE1 FILE2: what ...
+  SRC/WC/                      66  sub-volume: wc's source
+  SRC/WC/WC.C                  16  WC [-clmwL] [FILE ...]: the lines, words and bytes of ...
+  SRC/LC/                      66  sub-volume: lc's source
+  SRC/LC/LC.C                  16  LC [-1xFsrSC] [VOL: | #n: | PATH][PATTERN ...]: the ...
+  SRC/KRUNCH/                  63  sub-volume: krunch's source
+  SRC/KRUNCH/KRUNCH.C          14  KRUNCH [-y] [-r] [VOL: | #n | PATH]: move the files of ...
+  SRC/GROW/                    53  sub-volume: grow's source
+  SRC/GROW/GROW.C               6  GROW NAME SIZE: the sub-volume NAME (a path: A, #5:A ...
+  SRC/SHRINK/                  53  sub-volume: shrink's source
+  SRC/SHRINK/SHRINK.C           6  SHRINK NAME [SIZE]: the sub-volume NAME (a path: A, #5:A
+  SRC/PATCH/                   98  sub-volume: patch's source
+  SRC/PATCH/PATCH.C            42  PATCH [-RsbClN] [-F N] [-pN] [-o OUTFILE] [-i ...
+  SRC/MAN/                     63  sub-volume: man's source
+  SRC/MAN/MAN.C                14  MAN [-k WORD] [-l] [NAME ...]: the manual pages of the ...
+  SRC/BINDERC/                 66  sub-volume: binderc's source
+  SRC/BINDERC/BINDERC.C        16  BINDERC [FILE]: the Pascal System Binder, in UCSD-C
+  SRC/ECHO/                    56  sub-volume: echo's source
+  SRC/ECHO/ECHO.C               8  ECHO [-neE] [ARG ...]: the ARGs, one blank between ...
+  SRC/HEAD/                    61  sub-volume: head's source
+  SRC/HEAD/HEAD.C              12  HEAD [-n [-]N] [-c [-]N] [-N] [-qv] [FILE ...]: the ...
+  SRC/TAIL/                    63  sub-volume: tail's source
+  SRC/TAIL/TAIL.C              14  TAIL [-n [+]N] [-c [+]N] [-N] [+N] [-qv] [FILE ...] ...
+  SRC/SORT/                    93  sub-volume: sort's source
+  SRC/SORT/SORT.C              38  SORT [-bdfinrsuc] [-t C] [-k KEY ...] [-o FILE] [-S N] ...
+  SRC/UNIQ/                    61  sub-volume: uniq's source
+  SRC/UNIQ/UNIQ.C              12  UNIQ [-cdDiu] [-f N] [-s N] [-w N] [INPUT [OUTPUT]] ...
+  SRC/TR/                      66  sub-volume: tr's source
+  SRC/TR/TR.C                  16  TR [-cdst] SET1 [SET2]: the standard input to the ...
+  SRC/CUT/                     66  sub-volume: cut's source
+  SRC/CUT/CUT.C                16  CUT -b LIST | -c LIST | -f LIST [-d C] [-sn] ...
+  SRC/TEE/                     56  sub-volume: tee's source
+  SRC/TEE/TEE.C                 8  TEE [-ai] [FILE ...]: the standard input to the ...
+  SRC/MAKE/                   138  sub-volume: make's source
+  SRC/MAKE/MAKE.C              74  MAKE [-f FILE] [-nqBsik] [NAME=VALUE ...] [TARGET ...] ...
+  SRC/TOUCH/                   63  sub-volume: touch's source
+  SRC/TOUCH/TOUCH.C            14  TOUCH [-acm] [-d DATE | -t STAMP | -r FILE] FILE  ...
+  SRC/DATE/                    61  sub-volume: date's source
+  SRC/DATE/DATE.C              12  DATE [-r FILE] [+FORMAT]: the date and time, as date(1) ...
+  SRC/MOUNT/                   61  sub-volume: mount's source
+  SRC/MOUNT/MOUNT.C            12  MOUNT [#n IMAGE | -u #n]: a disk unit gets another disk ...
+  OBJ/                        938  sub-volume: empty: the objects MAKEFILE.TEXT makes (-O TOOLS:/OBJ)
+  FILES.TEXT                   20  this list

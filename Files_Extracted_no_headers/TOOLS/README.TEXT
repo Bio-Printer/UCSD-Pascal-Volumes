@@ -1,0 +1,185 @@
+TOOLS                                               volume TOOLS:
+
+Tools written in UCSD-C, ready to run.  Their sources are in TOOLS:/SRC, a
+sub-volume each (TOOLS:/SRC/VI, TOOLS:/SRC/GREP ...; SRC/README.TEXT); the
+objects a rebuild makes go into TOOLS:/OBJ (empty until then).
+
+VI      the screen editor vi (the BusyBox "tiny vi"):  from the shell,
+        VI NAME.C  (the name as typed; .C, .H and .TEXT files are text
+        files); from X(ecute TOOLS:VI it asks for the file.  Most of vi's
+        commands: moving, i a o O, x dd dw cw D C J p P y yy, . u U,
+        marks, / ? n N, :w :q :wq ZZ :s :set :r, ...  The cursor keys
+        are the P-System's (they take ^T ^R ^Q ^U); ^L redraws.  Page Up,
+        Page Down, Home, End, Insert and Delete work with emulator 2.00
+        or later, the mouse wheel (3 lines a notch) with 2.01 or later;
+        with 2.02 or later the cursor is a block while vi runs (UCSD-C
+        emulator/KEYS.md).
+        Big files: vi keeps a window of the file in memory (about 4 KB in
+        Z80 mode, 12 KB in P-Code mode, 30 KB with the Harvard layout) and
+        the rest in VI.SWAP, a temporary file on the prefix volume (the
+        file's size and 32 KB; deleted when vi ends; on the prefix volume
+        even after a CD into a sub-volume -- a file in one is found once, at
+        the start, and read and saved by where it is, its window 1 KB
+        smaller: in Z80 mode about 2.4 KB).  Moving, searching (/ ? n N go on through the whole
+        file), G and :N move the window; files up to about 185 KB.  A
+        command on more lines than fit in the window at once (500dd,
+        :1,$s/a/b/ on a big file) is refused with a message.
+        Where it was left: on leaving a saved or unchanged text file vi keeps
+        the cursor's line and column in the file's 1 KB header page (6 bytes
+        the Editor never uses); the next VI of the file starts there, that line
+        in the middle of the screen.
+
+GREP    GREP [-i] [-n] PATTERN [VOL: or #5:]FILES ...  from the shell: the
+        lines of text files that match, as VOL:NAME:LINE: text.  Case is
+        ignored unless -i (the other way round from Unix).  FILES takes
+        * = ? wildcards and is looked for on every disk unless a volume
+        is named.  PATTERN: * any characters (as in file names), . any
+        one, [abc] [^abc] [a-z] a class, x+ x? x once or more / or not,
+        ^ $ the line's start and end, \c c itself (\*: a star), \s a
+        blank (the shell splits words at blanks).
+        GREP printf *.C, GREP -i ^int #9:*.H, GREP vi*pageup *.C
+
+BINDERC CAT     CAT [-AbeEnstTuv] [FILE ...]  from the shell: the files one after the
+        other on the standard output (no FILE or -: the standard input; the
+        shell's >FILE, <FILE and | work).  The options of cat(1), not the long
+        ones: -A -vET, -b number non-empty lines, -e -vE, -E $ at each line's
+        end, -n number all lines, -s one empty line for several, -t -vT, -T
+        tabs as ^I, -u ignored, -v control characters as ^X and bytes of 128
+        and up as M-x.  -bn, -vET: joined; -- ends the options.  .TEXT, .C and
+        .H files are text, any other file is read as the bytes it holds.
+
+HEXDUMP HEXDUMP [-i] [FILE ...]  from the shell: a hex dump of the files (one
+        stream; no FILE or -: the standard input):  the offset in hex, 16
+        bytes in hex with a blank between them (two more blanks after the
+        8th), then the bytes as characters (. for the unprintable ones):
+        00000000  48 65 6C 6C 6F 20 77 6F   72 6C 64 0A 00 01 02 03  Hello world.....
+        -i: Intel Hex instead, a record of 16 bytes a line (:LLAAAATTDD..CC,
+        extended linear address records every 64 KB, the end record
+        :00000001FF).  HEXDUMP -i A.CODE >A.HEX.  .TEXT, .C and .H files are
+        text (a line is a 0A), any other file the bytes it holds.
+
+OBJCOPY OBJCOPY [-I ihex|hexdump] [-O binary] [INFILE [OUTFILE]]  from the
+        shell: a listing made by HEXDUMP (either form, or the same style by
+        another program) back into the bytes: the offsets place them (a gap is
+        filled with 0 bytes), Intel Hex checked by its checksums; without -I
+        the first character decides (':' is Intel Hex).  No INFILE or -: the
+        standard input; no OUTFILE: the standard output.  HEXDUMP A.CODE
+        >A.HEX, OBJCOPY A.HEX B.CODE; HEXDUMP -I A.CODE | OBJCOPY - B.CODE.
+        A file that is not .TEXT/.C/.H is whole blocks (the last one is
+        filled up with 0 bytes: UCSD files do not keep a length).
+
+MORE    MORE [-N] [-s] [-i] [+N] [FILE ...]  from the shell: a screen at a
+        time (the standard input when there is no FILE: DIR | MORE).  At the
+        --More--(NN%) prompt: SPACE the next screen, RETURN a line, d half a
+        screen, /text search (n again), = the line number, h help, q quit;
+        -N lines to a screen, -s squeeze empty lines, -i ignore case in
+        searches, +N start at line N.  Long lines wrap.
+
+LESS    LESS [-NSiF] [+N] [FILE ...]  from the shell: a screen at a time,
+        forwards and backwards (the standard input when it was redirected:
+        DIR | LESS).  SPACE/f PgDn and b PgUp a screen, RETURN/j and k a line
+        (the mouse wheel 3), d u half a screen, g G the first and last line
+        (Ng: line N; N%), /text ?text search forward and back (n N again),
+        :n :p :x the next, previous and first file, = where you are, h help,
+        q quit.  -N line numbers, -S chop long lines (else they wrap), -i
+        ignore case, -F quit if the file fits on the screen, +N start at line
+        N.  Any size of file: it reads as far as the keys need and keeps a
+        sparse index of line starts (needs emulator 2.04).
+
+SED     SED [-nEsur] [-i[SUFFIX]] [-e SCRIPT] [-f FILE] [SCRIPT] [FILE ...]
+        from the shell: a stream editor: the commands of a script (s y a i c
+        d p q n N h H g G x b t = l r w ...) run on each line of the files,
+        with addresses (N $ /re/ ranges first~step), basic or extended (-E)
+        regular expressions.  SED -n /x/p A.C; SED s/a/b/g A.TEXT; -i edits in
+        place.  (Write \< \> \| for the shell's special characters, or use -f.)
+
+DIFF    DIFF [-iwbBqs] [-u|-U N|-c|-C N] FILE1 FILE2  from the shell: what
+        differs between two text files: normal, unified or context form;
+        exit status 0 same, 1 different, 2 trouble.  Any size of file.
+
+WC      WC [-clmwL] [FILE ...]  from the shell: the lines, words and bytes of
+        the files (-L the longest line) and a total; wild cards in the names
+        (WC *.C); DIR | WC -l.
+
+LC      LC [-1xFsrSC] [VOL: | #n: | PATH][PATTERN ...]  from the shell: the
+        file names of a disk (or a sub-volume) in columns as wide as the console (down the columns, -x
+        across), -F marks CODE files, -s shows the sizes; one name to a line
+        when the output goes to a file or a pipe.
+
+ECHO    ECHO [-neE] [ARG ...]  its arguments and a new line (-n: none; -e:
+        \t \n \040 ... are characters).  ECHO hello >A.TEXT.
+
+HEAD    HEAD [-n [-]N] [-c [-]N] [-qv] [FILE ...], TAIL [-n [+]N] [-c [+]N]
+TAIL    [-qv] [FILE ...]  the first or last 10 (N) lines or N bytes of each
+        file, headers ==> NAME <== for several; wild cards (HEAD -3 *.C);
+        DIR | TAIL -2.  All but the last N, and the last N, read the input
+        twice (a file or a pipe, not the console); TAIL -f is not possible.
+
+SORT    SORT [-bdfinrsuc] [-t C] [-k KEY ...] [-o FILE] [-S N] [-T VOL]
+        [FILE ...]  the lines sorted, as sort(1) in the C locale: keys
+        (-k2,2n -k1), -t fields, -u, -o (may be an input).  What does not
+        fit in memory goes through temporary files (SORTTMPn.TEXT on the
+        prefix volume or -T VOL), merged four at a time.
+
+UNIQ    UNIQ [-cdDiu] [-f N] [-s N] [-w N] [INPUT [OUTPUT]]  a run of the
+        same line once (-c with counts): SORT A.TEXT | UNIQ -c.
+
+TR      TR [-cdst] SET1 [SET2]  the standard input with characters changed
+        (TR a-z A-Z) or deleted (-d), runs squeezed (-s); ranges, classes
+        ([:alpha:] ...), \NNN (\040 a blank), [c*N].
+
+CUT     CUT -b LIST | -c LIST | -f LIST [-d C] [-s] [--complement]
+        [--output-delimiter=S] [FILE ...]  bytes, characters or fields of
+        each line: CUT -c1-8, CUT -d: -f1,3, CUT -d\040 -f2.
+
+MAKE    MAKE [-f FILE] [-nqBi] [NAME=VALUE ...] [TARGET ...]  from the shell:
+        brings targets up to date (MAKEFILE.TEXT; rules, pattern rules %.OBJ :
+        %.C, variables, $@ $< $^ $? $*, functions; built in: %.OBJ from %.C by
+        CC -C, %.CODE from %.C by CC).  By the files' dates and times of day
+        (BIGGY 1.34's systems keep the time, emulator 2.13 gives it).  It
+        writes the recipes into #4:MAKEn.TEXT and the shell runs them after
+        it, as a batch file; one that fails stops them (not a -LINE).
+
+TOUCH   TOUCH [-c] [-d DATE | -t STAMP | -r FILE] FILE ...  each file's date
+DATE    and time of day now (or the one given), a file not there made; DATE
+        [-r FILE] [+FORMAT]  the date and time (or a file's): Sat Nov  7
+        12:34:56 2026.  DIR shows files' times.
+
+TEE     TEE [-ai] [FILE ...]  the standard input to the output and to each
+        FILE: DIR | TEE #5:DIR.TEXT | GREP .C.  A new file takes the largest
+        free area of its disk until it is closed: a FILE cannot be made on
+        the disk of a >FILE or pipe file being written (#4 for pipes), nor
+        SORT's temporary files or -o FILE.
+
+KRUNCH  KRUNCH [-y] [-r] [VOL: | #n | PATH]  from the shell: moves the files
+        of a disk (or of a sub-volume: KRUNCH #5:/A) down so that its unused
+        blocks become one area at its end (the Filer's K(runch); asks first
+        unless -y).  -r: every sub-volume in it too, no question; KRUNCH -r *
+        every disk on line.  Running code files (SYSTEM.PASCAL, the shell)
+        may move: KRUNCH tells the OS.
+
+GROW    GROW NAME SIZE, SHRINK NAME [SIZE]  from the shell: the sub-volume NAME
+SHRINK  (MKDIR makes one) becomes SIZE blocks: +N (N more), -N (N fewer) or
+        N; SHRINK NAME alone leaves it no free blocks.  Growing takes the blocks after it, or moves it to a free area,
+        krunching the volume that holds it when it must; shrinking krunches
+        the sub-volume first only when its files reach past the new end.
+
+PATCH   PATCH [-RsbClN] [-F N] [-pN] [-o OUT] [-i PATCHFILE] [FILE]  from the
+        shell: applies a normal, unified or context diff (DIFF's, or the
+        host's) to a file, finds hunks that moved and with 2 lines of fuzz,
+        writes the hunks that do not fit to NAME.REJ.TEXT; -R undoes a patch.
+
+MAN     MAN [-l] [-k WORD] [NAME ...]  from the shell: the manual page of a
+        program on this volume (what it is for, every option and key); MAN
+        alone lists them, -k WORD finds the pages with WORD in them.  The text
+        is the one file MAN.TEXT next to MAN.CODE (add a page there for each
+        new tool: MAN VI | LESS).
+
+BINDERC [FILE]  (or X(ecute TOOLS:BINDERC): the Pascal System's
+        Binder, BINDER.CODE, rewritten in UCSD-C (its Pascal source is lost;
+        it makes the same SYSTEM.PASCAL).  Puts the GOTOXY(X,Y: INTEGER)
+        procedure of your own, the first procedure of the code file FILE
+        (name as typed, else with .CODE), into SYSTEM.PASCAL of the prefix
+        volume, which is replaced.  Run SETUP too.  Back up the boot disk.
+
+FILES.TEXT lists every file on this volume.

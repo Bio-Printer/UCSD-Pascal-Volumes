@@ -1,0 +1,71 @@
+BIGGY boot volume, revision 1.37  (10-Nov-26)
+  SYSTEM.PASCAL  the OS from U134.4_OS_SOURCE_v1.16 (MAXUNIT = 14:
+                 disk units 4, 5, 9..14; GETCMD runs the programs of
+                 UCSD-C's pexec, S runs SYSTEM.SHELL, X(ecute takes a
+                 path into sub-volumes: VOL:A/B/NAME, \ as /); its
+                 FGOTOXY is MYGOTOXY.TEXT's (132 x 45): no BINDER needed
+                 1.29: a new NAME.BAS (a BASIC source) is a text
+                 file, as NAME.TEXT is; SYSTEM.C as well
+                 1.34: a file gets the time of day it was written
+                 with its date (emulator 2.13, PC date and time on:
+                 TIME's answers), and the date follows the PC's past
+                 midnight; SYSTEM.C as well.  Do not boot an older
+                 BIGGY with disks written here: its SYSTEM.C takes a
+                 file with a time for a bad entry and removes it
+  SYSTEM.C       the same OS written in C (UCSD-SYSTEM-C, SYS-C:): booted
+                 unless a key is typed within 2 seconds (1.27)
+  SYSTEM.MICRO   the interpreter, with the boot that asks for that key
+                 (emulator 2.08 waits; source SYS-C:BOOTC.TEXT)
+  SYSTEM.FILER   from U134.4_OS_SOURCE_v1.14: G(et/S(ave take .C, .H
+                 and NAME. (exact names); V(olumes lists units to 14;
+                 K(runch asks for a reboot when it moved the running
+                 system, SYSTEM.C or SYSTEM.PASCAL (1.28)
+  SYSTEM.COMPILER  from U132.A_PASCAL_COMPILER_SOURCE_v1.08 (FIXUP): no
+                 floating point error when a compile takes under a second
+  SYSTEM.EDITOR  from U128_L2_YALOE_SOURCE_v1.06 (.C, .H, exact names)
+  MYGOTOXY.CODE  compiled from MYGOTOXY.TEXT (the old code was 80 x 24);
+                 the 1.11 and later OS have the same FGOTOXY built in
+  SYSOLD.PASCAL  the OS of revision 1.10 (U134.4_OS_SOURCE_v1.10)
+  SYSOLD.FILER   the Filer of revision 1.06
+  SYSOLD.COMPILER  the distribution compiler of revision 1.07
+  SYSTEM.SHELL   the UCSD-C shell (UCSD-C examples/shell.c): S at the
+                 Command: prompt (? lists it); NAME ARG1 ARG2 ... passes
+                 the arguments; a NAME without a volume is looked for
+                 on every disk on line (on several: you choose, one key);
+                 1.16: CD #n sets the prefix to unit n's volume, DIR
+                 [VOL:|#n:][PATTERN] lists files (* = ? wildcards);
+                 1.17: TYPE shows text files, DELETE deletes files
+                 (with wildcards it lists them and asks first);
+                 1.18: WHEREIS finds files on every disk, VOLUMES
+                 lists the disks (unit, name, files, blocks used);
+                 1.19: COPY, MOVE and RENAME (a copy keeps its kind
+                 and date); 1.20: the command line keeps the last 10
+                 commands in SYSTEM.CMDS (Up, Down), and Left, Right,
+                 Home, End, Insert, Delete, Backspace and ESC edit it
+                 1.21: built with the new printf (TCLIB: 38 words
+                 less stack for a number, %E/%G capitals for floats)
+                 (1.22: S, not $, starts the shell; the ? prompt says
+                 S(hell; the OS is U134.4_OS_SOURCE_v1.12)
+                 1.23: built with the library that reads and writes a block at
+                 a time (fgets, fread, fwrite to the console)
+                 1.30: built with the library that takes NAME.BAS (a
+                 BASIC source) for a text file, as NAME.TEXT (TYPE)
+                 1.31: TYPE shows a data file of lines that end in
+                 CR too (a compiler's listing: BC's NAME.LST)
+                 1.32: @FILE runs a batch file (FILE.TEXT: its lines
+                 as commands); MOVE replaces a file of the new name
+                 1.33: built with the library that takes NAME.TEXT[*]
+                 (a size asked of the OS) for a text file (>FILE[*])
+                 1.34: DIR shows files' times of day; a batch line
+                 that starts with - does not stop it when it fails
+                 (MAKE's recipes); built with the library's ftime.c
+                 1.35: a batch line whose program cannot be run (no
+                 such program, a line too long) stops the batch file
+                 1.36: VOLUMES (VOLS) also lists the volumes not on
+                 line that MOUNT can put on a unit (emulator 2.18)
+  UCSD-C itself is on UCSD-C: only: X(ecute UCSD-C:CC (the compiler is
+                 CC.CODE now, was UCSDC.CODE); UCSDC.CODE left BIGGY in
+                 1.14, TCLIB.OBJ, TCMSGS.TEXT and the headers in 1.15
+                 1.37: the C compiler is UCSD-C, its volume UCSD-C:
+                 (UCSD-C.BLK); the files of BIGGY are as in 1.36
+Check: F(iler T(ransfer #4:VERSION.TEXT to CONSOLE:

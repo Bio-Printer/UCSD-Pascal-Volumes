@@ -1,0 +1,157 @@
+BASIC2: -- B2, the second BASIC compiler for the UCSD P-System
+
+Every file (A/NAME: NAME in the sub-volume A) and its blocks:
+
+  B2.CODE                       37
+  B2LEX.CODE                    49
+  B2CONST.CODE                  52
+  B2SYN.CODE                    55
+  B2DECL.CODE                   49
+  B2NAME.CODE                   66
+  B2EXPR.CODE                   74
+  B2CTL.CODE                    53
+  B2STMT.CODE                   53
+  B2ASM.CODE                    49
+  B2LIST.CODE                   43
+  B2LINK.CODE                   58
+  B2ERR.CODE                    49
+  B2DEBUG.CODE                  32
+  B2DUMP.CODE                   46
+  MAP/                       25200  (sub-volume)
+  MAP/B2.MAP                    13
+  MAP/B2LEX.MAP                 23
+  MAP/B2CONST.MAP               26
+  MAP/B2SYN.MAP                 39
+  MAP/B2DECL.MAP                26
+  MAP/B2NAME.MAP                42
+  MAP/B2EXPR.MAP                56
+  MAP/B2CTL.MAP                 31
+  MAP/B2STMT.MAP                31
+  MAP/B2ASM.MAP                 25
+  MAP/B2LIST.MAP                16
+  MAP/B2LINK.MAP                28
+  MAP/B2ERR.MAP                 16
+  MAP/B2DEBUG.MAP               11
+  MAP/B2DUMP.MAP                18
+  MAP/W0/                     1500  (sub-volume)
+  MAP/W1/                     1500  (sub-volume)
+  MAP/W2/                     1500  (sub-volume)
+  MAP/W4/                     1500  (sub-volume)
+  MAP/W5/                     1500  (sub-volume)
+  MAP/W6/                     1500  (sub-volume)
+  MAP/W7/                     1500  (sub-volume)
+  MAP/D0/                     1900  (sub-volume)
+  MAP/D1/                     1900  (sub-volume)
+  MAP/D2/                     1900  (sub-volume)
+  MAP/D4/                     1900  (sub-volume)
+  MAP/D5/                     1900  (sub-volume)
+  MAP/D6/                     1900  (sub-volume)
+  MAP/D7/                     1900  (sub-volume)
+  README.TEXT                   16
+  LANGUAGE.TEXT                 64
+  B2DESIGN.TEXT                 30
+  DESIGN.TEXT                   82
+  MAKEFILE.TEXT                  4
+  SRC/                        1870  (sub-volume)
+  SRC/MAKEFILE.TEXT             28
+  SRC/B2.BAS                    20
+  SRC/B2ASM.BAS                 30
+  SRC/B2BUILT.BAS                4
+  SRC/B2COM.BAS                 12
+  SRC/B2CONST.BAS               42
+  SRC/B2CTL.BAS                 26
+  SRC/B2DEBUG.BAS               20
+  SRC/B2DECL.BAS                14
+  SRC/B2DUMP.BAS                18
+  SRC/B2ERR.BAS                 20
+  SRC/B2EXGEN.BAS               32
+  SRC/B2EXPR.BAS                56
+  SRC/B2IO.BAS                  26
+  SRC/B2KW.BAS                  10
+  SRC/B2LEX.BAS                 30
+  SRC/B2LINK.BAS                54
+  SRC/B2LIST.BAS                20
+  SRC/B2NAME.BAS                42
+  SRC/B2NODE.BAS                 4
+  SRC/B2OPS.BAS                  4
+  SRC/B2PROCS.BAS               10
+  SRC/B2REC.BAS                 12
+  SRC/B2STMT.BAS                28
+  SRC/B2SYM.BAS                  4
+  SRC/B2SYMT.BAS                26
+  SRC/B2SYN.BAS                 48
+  SRC/B2UTIL.BAS                26
+  LIB/                         757  (sub-volume)
+  LIB/BASLIB.OBJ                99
+  LIB/MAKEFILE.TEXT              6
+  LIB/RTARR.BAS                 10
+  LIB/RTCHAIN.BAS               14
+  LIB/RTCOM.BAS                 10
+  LIB/RTCORE.BAS                38
+  LIB/RTDATA.BAS                 6
+  LIB/RTFILE.BAS                32
+  LIB/RTINPUT.BAS               10
+  LIB/RTNUM.BAS                 10
+  LIB/RTSTR.BAS                 14
+  LIB/RTSUBV.BAS                22
+  LIB/RTUSING.BAS               18
+  LIB/RTWHERE.BAS               12
+  DEMO/                        574  (sub-volume)
+  DEMO/MAKEFILE.TEXT             4
+  DEMO/AMAZING.BAS              20
+  DEMO/GUESS.BAS                 4
+  DEMO/HANOI.BAS                 4
+  DEMO/HELLO.BAS                 4
+  DEMO/MANDEL.BAS                4
+  DEMO/PI.BAS                    8
+  DEMO/PRIMES.BAS                4
+  DEMO/STATLIB.BAS               4
+  DEMO/STATS.BAS                 4
+  TEST/                       1472  (sub-volume)
+  TEST/MAKEFILE.TEXT             4
+  TEST/ARITH.BAS                 4
+  TEST/ARRAYS.BAS                4
+  TEST/BITWISE.BAS               4
+  TEST/CONSTIN.BAS               4
+  TEST/CONTROL.BAS               6
+  TEST/DATA.BAS                  4
+  TEST/DEEP.BAS                  6
+  TEST/DOUBLES.BAS               4
+  TEST/FILES.BAS                 6
+  TEST/IFDEF.BAS                 4
+  TEST/INPUT.BAS                 4
+  TEST/LENGTHS.BAS               6
+  TEST/PROCS.BAS                 6
+  TEST/RANDOM.BAS                4
+  TEST/RTERR.BAS                 4
+  TEST/RTERR2.BAS                4
+  TEST/RTERR3.BAS                4
+  TEST/RTERR4.BAS                4
+  TEST/SEGS.BAS                  4
+  TEST/STRINGS.BAS               4
+  TEST/SUFFIX.BAS                4
+  TEST/USING.BAS                 4
+  TEST/EXPECT/                 134  (sub-volume)
+  TEST/EXPECT/ARITH.TEXT         4
+  TEST/EXPECT/ARRAYS.TEXT        4
+  TEST/EXPECT/BITWISE.TEXT       4
+  TEST/EXPECT/CONSTIN.TEXT       4
+  TEST/EXPECT/CONTROL.TEXT       4
+  TEST/EXPECT/DATA.TEXT          4
+  TEST/EXPECT/DEEP.TEXT          4
+  TEST/EXPECT/DOUBLES.TEXT       4
+  TEST/EXPECT/FILES.TEXT         4
+  TEST/EXPECT/IFDEF.TEXT         4
+  TEST/EXPECT/INPUT.TEXT         4
+  TEST/EXPECT/LENGTHS.TEXT       4
+  TEST/EXPECT/PROCS.TEXT         4
+  TEST/EXPECT/RANDOM.TEXT        4
+  TEST/EXPECT/RTERR.TEXT         4
+  TEST/EXPECT/RTERR2.TEXT        4
+  TEST/EXPECT/RTERR3.TEXT        4
+  TEST/EXPECT/RTERR4.TEXT        4
+  TEST/EXPECT/SEGS.TEXT          4
+  TEST/EXPECT/STRINGS.TEXT       4
+  TEST/EXPECT/SUFFIX.TEXT        4
+  TEST/EXPECT/USING.TEXT         4
+  FILES.TEXT                    14

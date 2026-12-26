@@ -1,0 +1,146 @@
+BASIC  (volume BASIC, 25 files)
+    SRC/  (a sub-volume, 1496 blocks, 21 files)
+    LIB/  (a sub-volume, 821 blocks, 14 files)
+    DEMO/  (a sub-volume, 572 blocks, 10 files)
+    TEST/  (a sub-volume, 1300 blocks, 22 files)
+        EXPECT/  (a sub-volume, 126 blocks, 20 files)
+    107 files extracted, 90 text files decoded
+BASIC2  (volume BASIC2, 26 files)
+    MAP/  (a sub-volume, 25200 blocks, 29 files)
+        W0/  (a sub-volume, 1500 blocks, 0 files)
+        W1/  (a sub-volume, 1500 blocks, 0 files)
+        W2/  (a sub-volume, 1500 blocks, 0 files)
+        W4/  (a sub-volume, 1500 blocks, 0 files)
+        W5/  (a sub-volume, 1500 blocks, 0 files)
+        W6/  (a sub-volume, 1500 blocks, 0 files)
+        W7/  (a sub-volume, 1500 blocks, 0 files)
+        D0/  (a sub-volume, 1900 blocks, 0 files)
+        D1/  (a sub-volume, 1900 blocks, 0 files)
+        D2/  (a sub-volume, 1900 blocks, 0 files)
+        D4/  (a sub-volume, 1900 blocks, 0 files)
+        D5/  (a sub-volume, 1900 blocks, 0 files)
+        D6/  (a sub-volume, 1900 blocks, 0 files)
+        D7/  (a sub-volume, 1900 blocks, 0 files)
+    SRC/  (a sub-volume, 1870 blocks, 28 files)
+    LIB/  (a sub-volume, 757 blocks, 14 files)
+    DEMO/  (a sub-volume, 574 blocks, 10 files)
+    TEST/  (a sub-volume, 1472 blocks, 24 files)
+        EXPECT/  (a sub-volume, 134 blocks, 22 files)
+    133 files extracted, 102 text files decoded
+Big_Disk  (volume BIGGY, 37 files)
+    ! duplicate live directory entry 'SYSTEM.LIST' (blocks 5465-10000) saved as 'SYSTEM (dup2).LIST'
+    37 files extracted, 6 text files decoded
+Empty_Big_Disk  (volume EMPTY, 0 files)
+    0 files extracted, 0 text files decoded
+MASTER  (volume MASTER, 4 files)
+    ORIG/  (a sub-volume, 1706 blocks, 12 files)
+        CODE/  (a sub-volume, 1600 blocks, 0 files)
+    14 files extracted, 14 text files decoded
+PASCAL-C  (volume PASCALC, 7 files)
+    SRC/  (a sub-volume, 648 blocks, 18 files)
+    OBJ/  (a sub-volume, 250 blocks, 0 files)
+    DEMOS/  (a sub-volume, 56 blocks, 1 files)
+    TESTS/  (a sub-volume, 63 blocks, 2 files)
+    24 files extracted, 23 text files decoded
+SOURCE  (volume SOURCE, 0 files)
+    0 files extracted, 0 text files decoded
+SYS-C  (volume SYS-C, 10 files)
+    10 files extracted, 8 text files decoded
+TCEXPCT  (volume TCEXPCT, 29 files)
+    29 files extracted, 29 text files decoded
+TCEXTRA  (volume TCEXTRA, 29 files)
+    29 files extracted, 16 text files decoded
+TCTESTS  (volume TCTESTS, 41 files)
+    41 files extracted, 22 text files decoded
+TCVERIF  (volume TCVERIF, 5 files)
+    5 files extracted, 4 text files decoded
+TOOLS  (volume TOOLS, 34 files)
+    SRC/  (a sub-volume, 2649 blocks, 31 files)
+        VI/  (a sub-volume, 531 blocks, 10 files)
+        GREP/  (a sub-volume, 76 blocks, 1 files)
+        CAT/  (a sub-volume, 61 blocks, 1 files)
+        HEXDUMP/  (a sub-volume, 61 blocks, 1 files)
+        OBJCOPY/  (a sub-volume, 63 blocks, 1 files)
+        MORE/  (a sub-volume, 68 blocks, 1 files)
+        LESS/  (a sub-volume, 96 blocks, 1 files)
+        SED/  (a sub-volume, 151 blocks, 3 files)
+        DIFF/  (a sub-volume, 86 blocks, 1 files)
+        WC/  (a sub-volume, 66 blocks, 1 files)
+        LC/  (a sub-volume, 66 blocks, 1 files)
+        KRUNCH/  (a sub-volume, 63 blocks, 1 files)
+        GROW/  (a sub-volume, 53 blocks, 1 files)
+        SHRINK/  (a sub-volume, 53 blocks, 1 files)
+        PATCH/  (a sub-volume, 98 blocks, 1 files)
+        MAN/  (a sub-volume, 63 blocks, 1 files)
+        BINDERC/  (a sub-volume, 66 blocks, 1 files)
+        ECHO/  (a sub-volume, 56 blocks, 1 files)
+        HEAD/  (a sub-volume, 61 blocks, 1 files)
+        TAIL/  (a sub-volume, 63 blocks, 1 files)
+        SORT/  (a sub-volume, 93 blocks, 1 files)
+        UNIQ/  (a sub-volume, 61 blocks, 1 files)
+        TR/  (a sub-volume, 66 blocks, 1 files)
+        CUT/  (a sub-volume, 66 blocks, 1 files)
+        TEE/  (a sub-volume, 56 blocks, 1 files)
+        MAKE/  (a sub-volume, 138 blocks, 1 files)
+        TOUCH/  (a sub-volume, 63 blocks, 1 files)
+        DATE/  (a sub-volume, 61 blocks, 1 files)
+        MOUNT/  (a sub-volume, 61 blocks, 1 files)
+    OBJ/  (a sub-volume, 938 blocks, 0 files)
+    74 files extracted, 45 text files decoded
+U002A.5_Z80_SYS1  (volume U002A.5, 20 files)
+    20 files extracted, 4 text files decoded
+U006.5_LSI-11_SYS1  (volume U006.5, 14 files)
+    14 files extracted, 2 text files decoded
+U012.1_SYS_2  (volume U012.1, 13 files)
+    13 files extracted, 1 text files decoded
+U014.1_ASSEM  (volume U014.1, 6 files)
+    6 files extracted, 0 text files decoded
+U016.1_PCODE_ASSEM  (volume U016.1, 12 files)
+    12 files extracted, 9 text files decoded
+U120_Z80_P-CODE_SOURCE  (volume U120, 16 files)
+    ! BOOT.TEXT: line 137: unusual byte(s) ['0xff'] kept as-is
+    ! STP.TEXT: line 623: unusual byte(s) ['0x11'] kept as-is
+    ! FPT.TEXT: line 256: unusual byte(s) ['0xff'] kept as-is
+    16 files extracted, 16 text files decoded
+U123.1_Z80_ASSEM_SOURCE  (volume U123.1, 10 files)
+    10 files extracted, 8 text files decoded
+U124.1_LSI-11_ASSEM_SOURCE  (volume U124.1, 9 files)
+    9 files extracted, 7 text files decoded
+U126_EDITOR_SOURCE  (volume U126, 15 files)
+    15 files extracted, 12 text files decoded
+U128_L2_YALOE_SOURCE  (volume U128, 2 files)
+    2 files extracted, 2 text files decoded
+U128_L2_YALOE_fixed  (volume U128, 3 files)
+    3 files extracted, 3 text files decoded
+U130.1_BASIC_SOURCE  (volume U130.1, 4 files)
+    4 files extracted, 3 text files decoded
+U132.A_PASCAL_COMPILER_SOURCE  (volume U132A, 18 files)
+    18 files extracted, 16 text files decoded
+U132.A_PASCAL_COMPILER_SOURCE_v1.08  (volume U132A, 22 files)
+    22 files extracted, 19 text files decoded
+U132B.2_PASCAL_LINKER_SOURCE  (volume U132B.2, 7 files)
+    7 files extracted, 7 text files decoded
+U134.4_OS_SOURCE  (volume U134.4, 14 files)
+    14 files extracted, 14 text files decoded
+U134.4_OS_SOURCE_v1.15  (volume U134.4, 15 files)
+    15 files extracted, 15 text files decoded
+U134.4_OS_SOURCE_v1.16  (volume U134.4, 15 files)
+    15 files extracted, 15 text files decoded
+U134_4_OS_fixed  (volume U134.4, 14 files)
+    14 files extracted, 14 text files decoded
+U136.3_LONG_INTEGER_SOURCE  (volume U136.3, 5 files)
+    5 files extracted, 5 text files decoded
+U138.3_UTILITY_SOURCE  (volume U138.3, 11 files)
+    11 files extracted, 10 text files decoded
+UCSD-C  (volume UCSD-C, 9 files)
+    INCLUDE/  (a sub-volume, 188 blocks, 18 files)
+    LIB/  (a sub-volume, 224 blocks, 1 files)
+    SRC/  (a sub-volume, 1242 blocks, 3 files)
+        CC/  (a sub-volume, 796 blocks, 19 files)
+        LIB/  (a sub-volume, 393 blocks, 23 files)
+    OBJ/  (a sub-volume, 710 blocks, 0 files)
+    67 files extracted, 65 text files decoded
+UCSD_SYS1_Z80  (volume U138.3, 11 files)
+    11 files extracted, 10 text files decoded
+UCSD_SYS2_Z80  (volume U012.1, 13 files)
+    13 files extracted, 1 text files decoded
