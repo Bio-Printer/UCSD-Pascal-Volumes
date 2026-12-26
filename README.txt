@@ -31,6 +31,7 @@ tagged vol-NAME, with the file NAME.zip holding NAME.BLK.
   After cloning (or Download ZIP), fetch the disks into BLK_format/:
       tools/getvolumes.sh                (all of them, about 3 MB)
       tools/getvolumes.sh BASIC TOOLS    (just these)
+      python tools/getvolumes.py         (the same, on Windows: Python only)
   Each disk is checked against MANIFEST_SHA256.txt. The other repositories
   (UCSD-C, UCSD-Pascal-on-RP2040, ...) find the disks in BLK_format/ as
   before, once they have been fetched.
